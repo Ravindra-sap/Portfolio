@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ravindra Tripathi | SAP ABAP & RAP Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #111318;
+    --bg3: #181c24;
+    --surface: #1e2330;
+    --surface2: #252b3b;
+    --accent: #00d4ff;
+    --accent2: #7c5cfc;
+    --accent3: #00ffb3;
+    --text: #e8eaf0;
+    --text2: #9aa0b8;
+    --text3: #5c6278;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --font-head: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: 0.25s ease;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(0,212,255,0.25); color: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text2); font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 0.85rem; font-weight: 600;
+    padding: 8px 20px; border-radius: 100px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(124,92,252,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto; position: relative;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform: scale(1); } 50% { opacity:0.5; transform: scale(1.3); } }
+  .hero-title {
+    font-family: var(--font-head); font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    color: var(--text2); font-size: 1.05rem; line-height: 1.75;
+    margin-bottom: 2rem; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 600; font-size: 0.9rem;
+    padding: 12px 28px; border-radius: 100px; border: none;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border2); font-weight: 500; font-size: 0.9rem;
+    padding: 12px 28px; border-radius: 100px; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.06); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-head); font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text3); letter-spacing: 0.05em; margin-top: 4px; text-transform: uppercase; }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .code-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    font-family: 'Courier New', monospace; font-size: 0.8rem;
+    line-height: 1.8; width: 100%; max-width: 420px;
+    position: relative; overflow: hidden;
+  }
+  .code-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .code-top { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+  .code-file { font-size: 0.72rem; color: var(--text3); margin-left: auto; }
+  .code-line { display: flex; gap: 12px; }
+  .code-ln { color: var(--text3); user-select: none; min-width: 18px; text-align: right; }
+  .kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; }
+  .cm { color: #546e7a; } .tp { color: #ffcb6b; } .op { color: var(--text2); }
+  .typing-cursor { display: inline-block; width: 2px; height: 14px; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: middle; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.12em; color: var(--accent);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4; }
+  .section-title {
+    font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; line-height: 1.2; letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--text2); font-size: 1.05rem; max-width: 540px; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    transition: border-color var(--transition), transform var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    opacity: 0; transition: opacity var(--transition);
+  }
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card.c-cyan::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .skill-card.c-purple::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .skill-card.c-green::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 1.3rem;
+  }
+  .skill-icon.cyan { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .skill-icon.purple { background: rgba(124,92,252,0.1); color: var(--accent2); }
+  .skill-icon.green { background: rgba(0,255,179,0.1); color: var(--accent3); }
+  .skill-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-size: 0.72rem; padding: 3px 10px; border-radius: 100px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text2);
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid { margin-top: 3rem; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { }
+  .exp-period {
+    font-size: 0.8rem; color: var(--accent); font-weight: 600;
+    letter-spacing: 0.03em; margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.3rem;
+  }
+  .exp-loc { font-size: 0.78rem; color: var(--text3); }
+  .exp-content { }
+  .exp-role { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-points li {
+    font-size: 0.9rem; color: var(--text2); padding-left: 1rem; position: relative;
+  }
+  .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .exp-tag {
+    font-size: 0.7rem; padding: 3px 10px; border-radius: 100px;
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent); font-weight: 500;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--bg2); }
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .cert-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .cert-title { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .cert-issuer { font-size: 0.75rem; color: var(--text3); }
+
+  /* ── RESUME ── */
+  #resume { }
+  .resume-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 3rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2rem; align-items: center; margin-top: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .resume-card::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,92,252,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .resume-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .resume-sub { color: var(--text2); font-size: 0.95rem; max-width: 500px; }
+  .resume-info { display: flex; gap: 2rem; margin-top: 1.5rem; }
+  .resume-info-item { }
+  .resume-info-label { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+  .resume-info-val { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .resume-download-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 700; font-size: 1rem;
+    padding: 16px 36px; border-radius: 100px; border: none;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: transform var(--transition), opacity var(--transition);
+    white-space: nowrap;
+  }
+  .resume-download-btn:hover { transform: translateY(-2px) scale(1.02); opacity: 0.9; }
+  .resume-download-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ── FEEDBACK ── */
+  #feedback { background: var(--bg2); }
+  .feedback-wrap { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .feedback-intro { }
+  .feedback-intro p { color: var(--text2); margin-bottom: 1.5rem; }
+  .feedback-points { display: flex; flex-direction: column; gap: 1rem; }
+  .fp { display: flex; align-items: flex-start; gap: 12px; }
+  .fp-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(0,212,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+  .fp-text { font-size: 0.88rem; color: var(--text2); }
+  .fp-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+  .feedback-form {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text2); margin-bottom: 6px; letter-spacing: 0.03em; }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; color: var(--text);
+    font-family: var(--font-body); font-size: 0.9rem;
+    transition: border-color var(--transition);
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.08); }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-select { appearance: none; cursor: pointer; }
+  .star-row { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+  .star { font-size: 1.4rem; cursor: pointer; color: var(--text3); transition: color 0.15s, transform 0.15s; }
+  .star:hover, .star.active { color: #ffc44d; transform: scale(1.15); }
+  .submit-btn {
+    width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 700; font-size: 0.95rem;
+    padding: 13px; border-radius: 100px; border: none; cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+    background: rgba(0,255,179,0.06); border: 1px solid rgba(0,255,179,0.2);
+    border-radius: var(--radius); margin-top: 1rem;
+  }
+  .success-msg .checkmark { font-size: 2rem; margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--accent3); font-weight: 600; }
+  .success-msg small { color: var(--text3); font-size: 0.82rem; }
+
+  /* ── CONTACT / FOOTER ── */
+  #contact { padding-bottom: 60px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--text);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-link-icon { font-size: 1.3rem; }
+  .contact-link-label { font-size: 0.75rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+  .contact-link-val { font-size: 0.9rem; font-weight: 500; }
+  .avail-card {
+    background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(124,92,252,0.06));
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: var(--radius-lg); padding: 2rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .avail-status { display: flex; align-items: center; gap: 10px; }
+  .avail-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+  .avail-text { font-weight: 600; color: var(--accent3); font-size: 0.95rem; }
+  .avail-desc { color: var(--text2); font-size: 0.88rem; line-height: 1.7; }
+  .location-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .loc-tag {
+    font-size: 0.72rem; padding: 4px 12px; border-radius: 100px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--text3); }
+  .footer-copy { font-size: 0.8rem; color: var(--text3); }
+
+  /* ── TYPEWRITER ── */
+  #typed-role { border-right: 2px solid var(--accent); padding-right: 2px; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .feedback-wrap { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .resume-card { grid-template-columns: 1fr; text-align: center; }
+    .resume-info { justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%; flex-direction: column; gap: 1.5rem; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--text2); font-size: 1rem; font-weight: 500; text-decoration: none; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .resume-card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">RT.</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#resume" class="nav-cta">Download CV</a>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+  <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+  <a href="#certs" onclick="closeMobileMenu()">Certifications</a>
+  <a href="#resume" onclick="closeMobileMenu()">Resume</a>
+  <a href="#feedback" onclick="closeMobileMenu()">Feedback</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Available for Global & Remote Opportunities</div>
+      <h1 class="hero-title">
+        Ravindra<br />
+        <span class="grad">Tripathi</span>
+      </h1>
+      <p style="font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; color: var(--text2); margin-bottom: 1rem;">
+        <span id="typed-role">SAP ABAP & RAP Developer</span>
+      </p>
+      <p class="hero-sub">
+        Building scalable, cloud-ready enterprise applications on SAP S/4HANA using RESTful ABAP Programming Model, CDS Views, OData V4 and SAP BTP. Currently at HCLTech.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Get in Touch
+        </a>
+        <a href="#resume" class="btn-outline">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="count-exp">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="count-tech">0</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="count-sla">0</div>
+          <div class="stat-label">SLA Uptime %</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="code-top">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="code-file">ZCL_RAP_BILLING.abap</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div class="code-line"><span class="code-ln">1</span><span><span class="kw">CLASS</span> <span class="fn">zcl_rap_billing</span> <span class="kw">DEFINITION</span></span></div>
+          <div class="code-line"><span class="code-ln">2</span><span>  <span class="kw">PUBLIC FINAL</span> <span class="kw">CREATE PUBLIC</span>.</span></div>
+          <div class="code-line"><span class="code-ln">3</span><span>  <span class="kw">PUBLIC SECTION</span>.</span></div>
+          <div class="code-line"><span class="code-ln">4</span><span>    <span class="kw">INTERFACES</span> <span class="fn">if_abap_behv_handler</span>.</span></div>
+          <div class="code-line"><span class="code-ln">5</span><span></span></div>
+          <div class="code-line"><span class="code-ln">6</span><span>  <span class="kw">METHODS</span> <span class="fn">validate_billing</span></span></div>
+          <div class="code-line"><span class="code-ln">7</span><span>    <span class="kw">FOR</span> <span class="tp">VALIDATE</span> <span class="kw">ON</span> save</span></div>
+          <div class="code-line"><span class="code-ln">8</span><span>    <span class="kw">IMPORTING</span> keys <span class="kw">FOR</span> <span class="fn">BillingDoc</span>~</span></div>
+          <div class="code-line"><span class="code-ln">9</span><span>             validate_billing.</span></div>
+          <div class="code-line"><span class="code-ln">10</span><span><span class="kw">ENDCLASS</span>.</span></div>
+          <div class="code-line"><span class="code-ln">11</span><span></span></div>
+          <div class="code-line"><span class="code-ln">12</span><span><span class="cm">* OData V4 Service Binding</span></span></div>
+          <div class="code-line"><span class="code-ln">13</span><span><span class="cm">* → Fiori Elements List Report</span></span></div>
+          <div class="code-line"><span class="code-ln">14</span><span><span class="cm">* ✓ CDS View Optimized</span> <span class="typing-cursor"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Core Expertise</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">Modern SAP development stack covering cloud-ready RESTful programming, CDS, OData, and classic ABAP.</p>
+    <div class="skills-grid">
+      <div class="skill-card c-cyan reveal">
+        <div class="skill-icon cyan">⚡</div>
+        <h3>SAP RAP</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Managed Scenarios</span>
+          <span class="skill-tag">Unmanaged Scenarios</span>
+          <span class="skill-tag">BO Modeling</span>
+          <span class="skill-tag">Behavior Definitions</span>
+          <span class="skill-tag">Projections</span>
+          <span class="skill-tag">Service Binding</span>
+        </div>
+      </div>
+      <div class="skill-card c-purple reveal">
+        <div class="skill-icon purple">🔍</div>
+        <h3>CDS Views</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Associations</span>
+          <span class="skill-tag">@UI Annotations</span>
+          <span class="skill-tag">@Analytics</span>
+          <span class="skill-tag">Access Controls (DCL)</span>
+          <span class="skill-tag">Virtual Elements</span>
+          <span class="skill-tag">VDM</span>
+        </div>
+      </div>
+      <div class="skill-card c-green reveal">
+        <div class="skill-icon green">🌐</div>
+        <h3>OData Services</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">OData V2</span>
+          <span class="skill-tag">OData V4</span>
+          <span class="skill-tag">End-to-End Creation</span>
+          <span class="skill-tag">Fiori Elements</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card c-cyan reveal">
+        <div class="skill-icon cyan">☁️</div>
+        <h3>SAP BTP & Cloud</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">SAP BTP</span>
+          <span class="skill-tag">ABAP Cloud</span>
+          <span class="skill-tag">S/4HANA</span>
+          <span class="skill-tag">Fiori / UI5</span>
+          <span class="skill-tag">webMethods</span>
+        </div>
+      </div>
+      <div class="skill-card c-purple reveal">
+        <div class="skill-icon purple">📄</div>
+        <h3>Classic ABAP</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">ALV Reports</span>
+          <span class="skill-tag">Smartforms</span>
+          <span class="skill-tag">Adobe Forms</span>
+          <span class="skill-tag">BAPIs / BADIs</span>
+          <span class="skill-tag">User Exits</span>
+          <span class="skill-tag">Enhancement Spots</span>
+        </div>
+      </div>
+      <div class="skill-card c-green reveal">
+        <div class="skill-icon green">🗄️</div>
+        <h3>Database & Tools</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HANA SQL</span>
+          <span class="skill-tag">Open SQL</span>
+          <span class="skill-tag">ADBC</span>
+          <span class="skill-tag">Eclipse ADT</span>
+          <span class="skill-tag">JIRA</span>
+          <span class="skill-tag">MS Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">3+ years delivering enterprise-grade SAP solutions across global organizations.</p>
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2024 – Present</div>
+          <div class="exp-company">HCLTech</div>
+          <div class="exp-loc">Lucknow, UP</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Software Engineer — SAP ABAP & RAP</div>
+          <ul class="exp-points">
+            <li>Designed and developed RAP-based Fiori apps (Managed & Unmanaged) for S/4HANA Billing (SD-BIL), enabling real-time transactional visibility</li>
+            <li>Built and exposed OData V4 services end-to-end — from CDS View definition through behavior implementation to Fiori Elements integration</li>
+            <li>Optimized CDS Views with UI, Analytics, and Consumption annotations, improving query performance for large enterprise datasets</li>
+            <li>Maintained 99%+ uptime across billing operations by resolving incidents within strict SLA windows</li>
+            <li>Developed RESTful API integrations via webMethods for seamless SAP and non-SAP connectivity</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SAP RAP</span><span class="exp-tag">CDS Views</span><span class="exp-tag">OData V4</span>
+            <span class="exp-tag">SAP BTP</span><span class="exp-tag">Fiori Elements</span><span class="exp-tag">ABAP Cloud</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Mar 2024 – Dec 2024</div>
+          <div class="exp-company">Self-Employed</div>
+          <div class="exp-loc">Hyderabad, Telangana</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">SAP ABAP Developer (Freelance)</div>
+          <ul class="exp-points">
+            <li>Delivered end-to-end custom SAP development solutions for clients across multiple domains</li>
+            <li>Built custom DB tables, data elements, domains, and SE93 transactions for bespoke business apps</li>
+            <li>Developed RAP-based Fiori applications using unmanaged scenarios for complex legacy requirements</li>
+            <li>Created OData V2/V4 services consumed by Fiori front-end for real-time data access</li>
+            <li>Delivered technical documentation and knowledge-transfer sessions to client teams</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">RAP Unmanaged</span><span class="exp-tag">Custom Tables</span><span class="exp-tag">Background Jobs</span><span class="exp-tag">OData V2/V4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Sep 2023 – Dec 2023</div>
+          <div class="exp-company">Merkle (dentsu)</div>
+          <div class="exp-loc">Mumbai, Maharashtra</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Associate Analyst</div>
+          <ul class="exp-points">
+            <li>Performed SQL-based data extraction, transformation, and reporting for e-commerce analytics</li>
+            <li>Used Excel (advanced formulas, pivot tables) for business data analysis and management reporting</li>
+            <li>Contributed to data quality checks, reconciliation, and operational validation tasks</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SQL</span><span class="exp-tag">Advanced Excel</span><span class="exp-tag">Data Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Jan 2022 – Sep 2023</div>
+          <div class="exp-company">Merkle (dentsu)</div>
+          <div class="exp-loc">Mumbai, Maharashtra</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Consultant</div>
+          <ul class="exp-points">
+            <li>Managed client incident queues with SLA-driven resolution, achieving consistent on-time closure rates</li>
+            <li>Conducted staging, QA checks, and inventory reconciliation for e-commerce platform operations</li>
+            <li>Coordinated with cross-functional teams to escalate and resolve critical business issues</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Incident Management</span><span class="exp-tag">SLA</span><span class="exp-tag">Agile</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-label">Learning & Growth</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Continuous learning through industry-recognized certifications and training programs.</p>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-title">SAP ABAP on SAP BTP Cloud</div>
+          <div class="cert-issuer">SAP Learning</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🔄</div>
+        <div>
+          <div class="cert-title">SAP ECC to S/4HANA Transformation</div>
+          <div class="cert-issuer">Bluefield / Selective Data Transition</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">⚙️</div>
+        <div>
+          <div class="cert-title">SAP ABAP Basics</div>
+          <div class="cert-issuer">HCLTech Internal Certification</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-title">SQL Certification</div>
+          <div class="cert-issuer">HackerRank</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <div class="cert-title">Data Science Foundations Level 1</div>
+          <div class="cert-issuer">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-title">Bachelor of Computer Application</div>
+          <div class="cert-issuer">Integral University, Lucknow — 2018–2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-inner">
+    <div class="section-label">Download</div>
+    <h2 class="section-title">My Resume</h2>
+    <p class="section-sub">Get the full picture — download the latest version of my resume.</p>
+    <div class="resume-card reveal">
+      <div>
+        <div class="resume-title">Ravindra Kumar Tripathi</div>
+        <p class="resume-sub">SAP ABAP & RAP Developer with 3+ years of S/4HANA experience. Available for remote, contract, and permanent roles globally.</p>
+        <div class="resume-info">
+          <div class="resume-info-item">
+            <div class="resume-info-label">Format</div>
+            <div class="resume-info-val">PDF</div>
+          </div>
+          <div class="resume-info-item">
+            <div class="resume-info-label">Updated</div>
+            <div class="resume-info-val">2025</div>
+          </div>
+          <div class="resume-info-item">
+            <div class="resume-info-label">Pages</div>
+            <div class="resume-info-val">2</div>
+          </div>
+        </div>
+      </div>
+      <a href="Ravindra_Tripathi_Resume.pdf" download="Ravindra_Tripathi_Resume.pdf" class="resume-download-btn" id="resumeDownloadBtn">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="section-inner">
+    <div class="section-label">Recruiter Feedback</div>
+    <h2 class="section-title">Share Your Feedback</h2>
+    <p class="section-sub">Your thoughts help me grow and improve. Recruiters and professionals welcome.</p>
+    <div class="feedback-wrap">
+      <div class="feedback-intro reveal">
+        <p>Whether you're a recruiter, hiring manager, or fellow developer — I'd love to hear your thoughts on my profile, skills, or how I can better present myself for your team.</p>
+        <div class="feedback-points">
+          <div class="fp">
+            <div class="fp-icon">💼</div>
+            <div class="fp-text"><strong>Profile & Positioning</strong>Is my profile clear and targeted for roles you hire for?</div>
+          </div>
+          <div class="fp">
+            <div class="fp-icon">🛠️</div>
+            <div class="fp-text"><strong>Skills Relevance</strong>Are the skills listed relevant to current market demand?</div>
+          </div>
+          <div class="fp">
+            <div class="fp-icon">🚀</div>
+            <div class="fp-text"><strong>Growth Suggestions</strong>Any technologies or areas I should focus on next?</div>
+          </div>
+          <div class="fp">
+            <div class="fp-icon">🌍</div>
+            <div class="fp-text"><strong>Global Opportunities</strong>Interested in connecting for remote or global roles?</div>
+          </div>
+        </div>
+      </div>
+      <div class="feedback-form reveal">
+        <div id="feedbackFormWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" id="fb-name" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company / Organization</label>
+              <input class="form-input" type="text" id="fb-company" placeholder="Accenture, SAP, ..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" id="fb-email" placeholder="recruiter@company.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Feedback Category</label>
+            <select class="form-select" id="fb-cat">
+              <option value="">Select category...</option>
+              <option>Profile & Resume</option>
+              <option>Technical Skills</option>
+              <option>Job Opportunity</option>
+              <option>General Feedback</option>
+              <option>Collaboration Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rate My Profile</label>
+            <div class="star-row" id="starRow">
+              <span class="star" data-val="1">★</span>
+              <span class="star" data-val="2">★</span>
+              <span class="star" data-val="3">★</span>
+              <span class="star" data-val="4">★</span>
+              <span class="star" data-val="5">★</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Message</label>
+            <textarea class="form-textarea" id="fb-msg" placeholder="Share your thoughts, suggestions, or a job opportunity..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitFeedback()">Send Feedback →</button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="checkmark">✅</div>
+          <p>Thank you for your feedback!</p>
+          <small>Ravindra will get back to you at the earliest opportunity.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-sub">Open to global remote roles, relocation, and exciting SAP opportunities worldwide.</p>
+    <div class="contact-grid">
+      <div class="contact-links reveal">
+        <a href="mailto:tripathiravindra212@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">tripathiravindra212@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+917985381090" class="contact-link">
+          <div class="contact-link-icon">📱</div>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+91 7985381090</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/ravindra512" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">🔗</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/ravindra512</div>
+          </div>
+        </a>
+        <a href="https://github.com/RavindraTripathi" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon">💻</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">github.com/RavindraTripathi</div>
+          </div>
+        </a>
+      </div>
+      <div class="avail-card reveal">
+        <div class="avail-status">
+          <div class="avail-dot"></div>
+          <div class="avail-text">Open to Opportunities</div>
+        </div>
+        <p class="avail-desc">
+          Currently working at HCLTech and actively exploring global remote positions, contract roles, and permanent opportunities in SAP ABAP, RAP, and BTP development.
+        </p>
+        <div>
+          <div class="form-label" style="margin-bottom:10px;">Open to Relocate / Remote:</div>
+          <div class="location-tags">
+            <span class="loc-tag">🇩🇪 Germany</span>
+            <span class="loc-tag">🇳🇱 Netherlands</span>
+            <span class="loc-tag">🇨🇦 Canada</span>
+            <span class="loc-tag">🇦🇪 UAE</span>
+            <span class="loc-tag">🇬🇧 UK</span>
+            <span class="loc-tag">🇸🇬 Singapore</span>
+            <span class="loc-tag">🇦🇺 Australia</span>
+            <span class="loc-tag">🇺🇸 USA</span>
+            <span class="loc-tag">🌍 Remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Ravindra Tripathi</span>
+  <span class="footer-copy">© 2026 · SAP ABAP & RAP Developer · Lucknow, India</span>
+</footer>
+
+<script>
+/* ── TYPEWRITER ── */
+const roles = [
+  'SAP ABAP & RAP Developer',
+  'SAP BTP Enthusiast',
+  'CDS Views Specialist',
+  'OData V4 Engineer',
+  'S/4HANA Developer',
+];
+let ri = 0, ci = 0, deleting = false;
+const el = document.getElementById('typed-role');
+function typeWriter() {
+  const cur = roles[ri];
+  if (!deleting) {
+    el.textContent = cur.slice(0, ci + 1);
+    ci++;
+    if (ci === cur.length) { deleting = true; setTimeout(typeWriter, 2000); return; }
+  } else {
+    el.textContent = cur.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(typeWriter, deleting ? 50 : 90);
+}
+typeWriter();
+
+/* ── COUNTER ANIMATION ── */
+function animateCount(id, target, suffix) {
+  const el = document.getElementById(id);
+  let start = 0, dur = 1800, step = 16;
+  const inc = target / (dur / step);
+  const timer = setInterval(() => {
+    start += inc;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start) + (suffix || '');
+  }, step);
+}
+const countersStarted = { done: false };
+function maybeStartCounters() {
+  if (countersStarted.done) return;
+  const hero = document.getElementById('hero');
+  const rect = hero.getBoundingClientRect();
+  if (rect.top < window.innerHeight) {
+    countersStarted.done = true;
+    animateCount('count-exp', 3, '+');
+    animateCount('count-tech', 15, '+');
+    animateCount('count-sla', 99, '+');
+  }
+}
+window.addEventListener('scroll', maybeStartCounters);
+maybeStartCounters();
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+/* ── STAR RATING ── */
+let rating = 0;
+document.querySelectorAll('.star').forEach(s => {
+  s.addEventListener('click', () => {
+    rating = parseInt(s.dataset.val);
+    document.querySelectorAll('.star').forEach((st, i) => {
+      st.classList.toggle('active', i < rating);
+    });
+  });
+  s.addEventListener('mouseover', () => {
+    const v = parseInt(s.dataset.val);
+    document.querySelectorAll('.star').forEach((st, i) => {
+      st.style.color = i < v ? '#ffc44d' : '';
+    });
+  });
+  s.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.star').forEach((st, i) => {
+      st.style.color = i < rating ? '#ffc44d' : '';
+    });
+  });
+});
+
+/* ── FEEDBACK SUBMIT ── */
+function submitFeedback() {
+  const name = document.getElementById('fb-name').value.trim();
+  const email = document.getElementById('fb-email').value.trim();
+  const msg = document.getElementById('fb-msg').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in Name, Email, and Message before submitting.');
+    return;
+  }
+  document.getElementById('feedbackFormWrap').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+
+  /* Store feedback locally for demo */
+  const feedbacks = JSON.parse(localStorage.getItem('rt_feedbacks') || '[]');
+  feedbacks.push({
+    name, email,
+    company: document.getElementById('fb-company').value,
+    category: document.getElementById('fb-cat').value,
+    rating, message: msg,
+    date: new Date().toISOString()
+  });
+  localStorage.setItem('rt_feedbacks', JSON.stringify(feedbacks));
+}
+
+/* ── MOBILE MENU ── */
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ── NAVBAR SHADOW ON SCROLL ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.borderBottomColor = window.scrollY > 20 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.07)';
+});
+
+/* ── RESUME DOWNLOAD TRACKING ── */
+document.getElementById('resumeDownloadBtn').addEventListener('click', () => {
+  const count = parseInt(localStorage.getItem('rt_dl_count') || '0') + 1;
+  localStorage.setItem('rt_dl_count', count);
+});
+</script>
+</body>
+</html>
