@@ -1,407 +1,558 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ravindra Tripathi | SAP ABAP & RAP Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ravindra Tripathi — SAP ABAP & RAP Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-:root {
-  --ink: #0d0f14;
-  --ink2: #14171f;
-  --ink3: #1c2030;
-  --surface: #232840;
-  --surface2: #2c3354;
-  --gold: #f0b429;
-  --gold2: #e8860a;
-  --teal: #00c9a7;
-  --blue: #4f8ef7;
-  --text: #f0f2f8;
-  --text2: #9aa3be;
-  --text3: #4e576e;
-  --border: rgba(255,255,255,0.06);
-  --border2: rgba(255,255,255,0.12);
-  --radius: 14px;
-  --radius-lg: 22px;
-  --ease: cubic-bezier(.4,0,.2,1);
-  --head: 'Syne', sans-serif;
-  --body: 'DM Sans', sans-serif;
-}
+/* ===== RESET & BASE ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden;}
-::selection{background:rgba(240,180,41,0.25);color:#fff;}
-img{max-width:100%;display:block;}
+body{
+  background:#080b12;
+  color:#dde2f0;
+  font-family:'Outfit',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+::selection{background:rgba(99,179,237,0.25);}
 
-/* NAV */
+/* ===== DESIGN TOKENS ===== */
+:root{
+  --bg0:#080b12;
+  --bg1:#0d1120;
+  --bg2:#111828;
+  --bg3:#161e30;
+  --card:#1a2236;
+  --card2:#1f2840;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --border3:rgba(255,255,255,0.18);
+  --sapblue:#4f8ef7;
+  --sapblue2:#2563eb;
+  --silver:#c8d0e0;
+  --silver2:#8896b0;
+  --silver3:#4a5568;
+  --accent:#63b3ed;
+  --accent2:#3b82f6;
+  --gold:#e2a84b;
+  --goldl:#f6c96e;
+  --teal:#38bdf8;
+  --glow:rgba(99,179,237,0.12);
+  --r:14px;
+  --rl:22px;
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ===== NAV ===== */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:70px;padding:0 6%;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 6%;height:68px;
-  background:rgba(13,15,20,0.88);backdrop-filter:blur(24px);
+  background:rgba(8,11,18,0.82);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
   border-bottom:1px solid var(--border);
   transition:border-color .3s;
 }
 .nav-logo{
-  font-family:var(--head);font-size:1.25rem;font-weight:800;letter-spacing:-0.5px;
-  background:linear-gradient(120deg,var(--gold),var(--teal));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:800;
+  letter-spacing:-0.5px;color:#fff;
+  text-decoration:none;
 }
-.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
 .nav-links a{
-  color:var(--text2);font-size:0.85rem;font-weight:500;letter-spacing:.04em;
-  text-decoration:none;transition:color .2s;
+  font-size:0.82rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--silver2);text-decoration:none;
+  transition:color .2s;
 }
-.nav-links a:hover{color:var(--gold);}
-.nav-cta{
-  background:var(--gold);color:var(--ink);
-  font-weight:700;font-size:0.82rem;letter-spacing:.03em;
+.nav-links a:hover{color:#fff;}
+.nav-hire{
+  background:linear-gradient(135deg,var(--accent2),var(--teal));
+  color:#fff;font-weight:600;font-size:0.82rem;letter-spacing:.03em;
   padding:9px 22px;border-radius:100px;
   text-decoration:none;border:none;cursor:pointer;
-  transition:background .2s,transform .2s;
+  box-shadow:0 4px 20px rgba(59,130,246,0.35);
+  transition:opacity .2s,transform .2s;
 }
-.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+.nav-hire:hover{opacity:0.88;transform:translateY(-1px);}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
-.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;}
-.mobile-menu{
-  display:none;position:fixed;top:68px;left:0;right:0;
-  background:var(--ink2);border-bottom:1px solid var(--border);
-  padding:1.5rem 6%;flex-direction:column;gap:1.5rem;z-index:199;
+.hamburger span{width:22px;height:2px;background:var(--silver);border-radius:2px;}
+.mob-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;z-index:99;
+  background:var(--bg1);border-bottom:1px solid var(--border);
+  flex-direction:column;gap:1.5rem;padding:1.5rem 6%;
 }
-.mobile-menu.open{display:flex;}
-.mobile-menu a{color:var(--text2);font-size:1rem;font-weight:500;text-decoration:none;}
+.mob-menu.open{display:flex;}
+.mob-menu a{color:var(--silver2);font-size:.95rem;font-weight:500;text-decoration:none;}
 
-/* HERO */
+/* ===== HERO ===== */
 #hero{
-  min-height:100vh;padding:140px 6% 100px;
+  min-height:100vh;
+  padding:130px 6% 90px;
   position:relative;overflow:hidden;
   display:flex;align-items:center;
 }
-.hero-glow{
+/* Premium aurora bg */
+.aurora{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 55% 55% at 80% 30%, rgba(240,180,41,0.09) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 40% at 15% 75%, rgba(0,201,167,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(79,142,247,0.05) 0%, transparent 60%);
+    radial-gradient(ellipse 70% 60% at 75% 25%, rgba(37,99,235,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(56,189,248,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 35% at 55% 55%, rgba(99,179,237,0.05) 0%, transparent 50%);
 }
-.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 420px;gap:5rem;align-items:center;position:relative;}
-.hero-eyebrow{
+/* Subtle grid lines */
+.grid-lines{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-wrap{
+  max-width:1240px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-left{}
+.hero-kicker{
   display:inline-flex;align-items:center;gap:8px;
-  background:rgba(240,180,41,0.08);border:1px solid rgba(240,180,41,0.22);
-  border-radius:100px;padding:6px 16px;
-  font-size:0.75rem;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  margin-bottom:1.5rem;
+  background:rgba(99,179,237,0.07);
+  border:1px solid rgba(99,179,237,0.2);
+  border-radius:100px;padding:5px 16px;
+  font-size:0.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.8rem;
 }
-.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:glow-pulse 2s infinite;}
-@keyframes glow-pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,180,41,.4);}50%{box-shadow:0 0 0 6px rgba(240,180,41,0);}}
+.hero-kicker::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.4);}}
 .hero-name{
-  font-family:var(--head);font-size:clamp(2.8rem,5vw,4.2rem);
-  font-weight:800;line-height:1.08;letter-spacing:-2px;
-  margin-bottom:.8rem;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5.5vw,5rem);
+  font-weight:800;line-height:1.05;letter-spacing:-2px;
+  color:#fff;margin-bottom:.6rem;
 }
-.hero-name .line2{
-  background:linear-gradient(120deg,var(--gold) 0%,var(--teal) 100%);
+.hero-name .accent-name{
+  background:linear-gradient(135deg,#fff 0%,var(--silver) 50%,var(--accent) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
 }
-.hero-role{
-  font-family:var(--head);font-size:1.1rem;font-weight:500;
-  color:var(--text2);margin-bottom:1.5rem;letter-spacing:-.3px;
+.hero-role-line{
+  font-family:'Outfit',sans-serif;
+  font-size:1.05rem;font-weight:400;
+  color:var(--silver2);margin-bottom:1.6rem;
+  letter-spacing:.01em;
 }
-#typed{color:var(--gold);}
-.hero-desc{color:var(--text2);font-size:1rem;line-height:1.8;max-width:500px;margin-bottom:2.5rem;}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
-.btn-gold{
-  background:var(--gold);color:var(--ink);font-weight:700;font-size:.88rem;
+.hero-role-line strong{color:var(--accent);font-weight:600;}
+.hero-desc{
+  color:var(--silver2);font-size:.97rem;line-height:1.85;
+  max-width:510px;margin-bottom:2.5rem;
+}
+.hero-desc em{color:var(--silver);font-style:normal;font-weight:500;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent2),var(--teal));
+  color:#fff;font-weight:600;font-size:.88rem;
   padding:13px 30px;border-radius:100px;border:none;cursor:pointer;
   text-decoration:none;display:inline-flex;align-items:center;gap:8px;
-  transition:background .2s,transform .2s;
+  box-shadow:0 6px 28px rgba(59,130,246,0.3);
+  transition:transform .2s,box-shadow .2s,opacity .2s;
 }
-.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
-.btn-ghost{
-  background:transparent;color:var(--text);font-weight:500;font-size:.88rem;
-  padding:13px 30px;border-radius:100px;border:1px solid var(--border2);
-  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(59,130,246,0.4);opacity:.92;}
+.btn-outline{
+  background:transparent;color:var(--silver);
+  font-weight:500;font-size:.88rem;
+  padding:13px 30px;border-radius:100px;
+  border:1px solid var(--border2);cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
   transition:border-color .2s,color .2s,background .2s;
 }
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(240,180,41,0.05);}
-.hero-stats{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
-.stat-val{font-family:var(--head);font-size:2rem;font-weight:800;background:linear-gradient(120deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
-.stat-lbl{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px;}
+.btn-outline:hover{border-color:var(--border3);color:#fff;background:rgba(255,255,255,0.04);}
+.hero-stats{display:flex;gap:2.5rem;}
+.hs-item{}
+.hs-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:#fff;line-height:1;
+}
+.hs-num span{color:var(--accent);font-size:1.4rem;}
+.hs-label{font-size:.7rem;color:var(--silver3);text-transform:uppercase;letter-spacing:.1em;margin-top:5px;}
 
-/* HERO CARD */
-.hero-card{
-  background:var(--ink2);border:1px solid var(--border);
-  border-radius:var(--radius-lg);overflow:hidden;
+/* HERO RIGHT — Profile card */
+.hero-right{display:flex;justify-content:center;}
+.profile-card{
+  width:100%;max-width:400px;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--rl);
+  overflow:hidden;position:relative;
+}
+.profile-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent2),var(--teal),var(--accent2));
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{0%{background-position:0% 0%;}100%{background-position:200% 0%;}}
+.pc-top{
+  padding:2rem;
+  background:linear-gradient(180deg,rgba(37,99,235,0.08) 0%,transparent 100%);
+  display:flex;align-items:center;gap:1rem;
+  border-bottom:1px solid var(--border);
+}
+.pc-avatar{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent2),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;
+  flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(99,179,237,0.2);
+}
+.pc-info h3{font-size:1rem;font-weight:600;color:#fff;margin-bottom:2px;}
+.pc-info p{font-size:.78rem;color:var(--silver2);}
+.pc-info .pc-company{color:var(--accent);font-size:.75rem;font-weight:500;margin-top:3px;}
+.pc-skills{padding:1.5rem;border-bottom:1px solid var(--border);}
+.pcs-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--silver3);margin-bottom:.8rem;}
+.pcs-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.pcs-tag{
+  font-size:.72rem;padding:4px 12px;border-radius:100px;
+  background:rgba(99,179,237,0.08);border:1px solid rgba(99,179,237,0.18);
+  color:var(--accent);font-weight:500;
+}
+.pc-metrics{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.pcm-item{
+  background:var(--card2);border-radius:10px;
+  padding:1rem;text-align:center;
+  border:1px solid var(--border);
+}
+.pcm-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;}
+.pcm-lbl{font-size:.65rem;color:var(--silver3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px;}
+.pc-avail{
+  margin:0 1.5rem 1.5rem;
+  background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.18);
+  border-radius:10px;padding:1rem;
+  display:flex;align-items:center;gap:10px;
+}
+.pa-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite;flex-shrink:0;}
+.pa-text{font-size:.78rem;color:var(--teal);font-weight:500;line-height:1.4;}
+
+/* ===== DIVIDER ===== */
+.section-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+
+/* ===== SECTIONS ===== */
+section{padding:110px 6%;position:relative;z-index:1;}
+.s-wrap{max-width:1240px;margin:0 auto;}
+.s-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+.s-tag::before{content:'';width:24px;height:1px;background:var(--accent);}
+.s-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;
+  color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:1rem;
+}
+.s-sub{color:var(--silver2);font-size:.97rem;max-width:500px;}
+
+/* ===== ABOUT ===== */
+#about{background:var(--bg1);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:start;margin-top:3.5rem;
+}
+.about-body p{
+  color:var(--silver2);font-size:.95rem;line-height:1.9;
+  margin-bottom:1.2rem;
+}
+.about-body p strong{color:var(--silver);}
+.about-body p:last-child{margin-bottom:0;}
+.about-cards{display:flex;flex-direction:column;gap:1rem;}
+.acard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.3rem 1.5rem;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:border-color .25s,transform .25s;
+}
+.acard:hover{border-color:rgba(99,179,237,0.25);transform:translateX(5px);}
+.acard-icon{
+  width:38px;height:38px;flex-shrink:0;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  background:rgba(99,179,237,0.08);
+}
+.acard-title{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:3px;}
+.acard-desc{font-size:.8rem;color:var(--silver2);line-height:1.6;}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:3.5rem;}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rl);padding:1.8rem;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.skill-card:hover{border-color:rgba(99,179,237,0.22);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,179,237,0.4),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.skill-card:hover::before{opacity:1;}
+.sk-icon{
+  width:44px;height:44px;border-radius:12px;margin-bottom:1.2rem;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.sk-blue{background:rgba(59,130,246,0.1);} .sk-cyan{background:rgba(56,189,248,0.1);} .sk-violet{background:rgba(139,92,246,0.1);}
+.skill-card h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.9rem;letter-spacing:-.2px;}
+.stags{display:flex;flex-wrap:wrap;gap:6px;}
+.stag{
+  font-size:.68rem;padding:3px 10px;border-radius:100px;
+  background:var(--bg0);border:1px solid var(--border);
+  color:var(--silver2);font-weight:500;
+}
+
+/* ===== EXPERIENCE ===== */
+#experience{background:var(--bg1);}
+.exp-list{margin-top:3.5rem;}
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:3rem;padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
   position:relative;
 }
-.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));}
-.hc-header{display:flex;align-items:center;gap:8px;padding:1rem 1.2rem;border-bottom:1px solid var(--border);}
-.hc-dots span{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px;}
-.hc-dots .r{background:#ff5f57;}.hc-dots .y{background:#febc2e;}.hc-dots .g{background:#28c840;}
-.hc-fname{font-size:.7rem;color:var(--text3);margin-left:auto;font-family:monospace;}
-.hc-body{padding:1.2rem;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.9;}
-.kw{color:#c792ea;}.fn{color:#82aaff;}.st{color:#c3e88d;}.cm{color:#546e7a;}.tp{color:#ffcb6b;}.nm{color:var(--gold);}
-.cursor{display:inline-block;width:2px;height:13px;background:var(--gold);animation:blink 1s step-end infinite;vertical-align:middle;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.exp-item:last-child{border-bottom:none;}
+/* Left */
+.exp-left{}
+.exp-period{font-size:.73rem;color:var(--accent);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem;}
+.exp-co{font-weight:700;font-size:.95rem;color:#fff;margin-bottom:.25rem;}
+.exp-loc{font-size:.75rem;color:var(--silver3);}
+.exp-badge{
+  display:inline-block;margin-top:.75rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.05em;
+  padding:3px 10px;border-radius:100px;
+  background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.25);
+  color:var(--sapblue);
+}
+/* Right */
+.exp-right{}
+.exp-role{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;color:#fff;
+  margin-bottom:1rem;letter-spacing:-.3px;
+}
+.exp-pts{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem;}
+.exp-pts li{font-size:.88rem;color:var(--silver2);padding-left:1.2rem;position:relative;line-height:1.7;}
+.exp-pts li::before{content:'›';position:absolute;left:0;color:var(--accent);font-size:1rem;line-height:1.7;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.exp-tag{
+  font-size:.67rem;padding:3px 10px;border-radius:100px;
+  background:rgba(99,179,237,0.07);border:1px solid rgba(99,179,237,0.18);
+  color:var(--accent);font-weight:500;
+}
 
-/* SECTIONS */
-section{padding:110px 6%;}
-.s-inner{max-width:1200px;margin:0 auto;}
-.s-eyebrow{font-size:.72rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
-.s-eyebrow::after{content:'';width:50px;height:1px;background:var(--gold);opacity:.4;}
-.s-title{font-family:var(--head);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:.8rem;}
-.s-sub{color:var(--text2);font-size:1rem;max-width:520px;}
-
-/* ABOUT */
-#about{background:var(--ink2);}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem;}
-.about-text p{color:var(--text2);font-size:.95rem;line-height:1.85;margin-bottom:1.2rem;}
-.about-text p:last-child{margin-bottom:0;}
-.about-highlights{display:flex;flex-direction:column;gap:1rem;}
-.ah-item{
-  background:var(--ink3);border:1px solid var(--border);
-  border-radius:var(--radius);padding:1.2rem 1.4rem;
+/* ===== CERTS ===== */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:3.5rem;}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.4rem;
   display:flex;align-items:flex-start;gap:14px;
   transition:border-color .2s,transform .2s;
 }
-.ah-item:hover{border-color:rgba(240,180,41,.25);transform:translateX(4px);}
-.ah-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
-.ah-title{font-weight:600;font-size:.9rem;margin-bottom:3px;}
-.ah-desc{font-size:.82rem;color:var(--text2);}
+.cert-card:hover{border-color:rgba(99,179,237,0.25);transform:translateY(-3px);}
+.cert-icon{font-size:1.5rem;flex-shrink:0;line-height:1;}
+.cert-title{font-size:.85rem;font-weight:600;color:#fff;margin-bottom:4px;}
+.cert-issuer{font-size:.72rem;color:var(--silver3);}
 
-/* SKILLS */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;margin-top:3rem;}
-.skill-card{
-  background:var(--ink2);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:1.6rem;
-  position:relative;overflow:hidden;
-  transition:border-color .25s,transform .25s;
-}
-.skill-card::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  opacity:0;transition:opacity .25s;
-}
-.skill-card.gold-card::after{background:linear-gradient(90deg,var(--gold),transparent);}
-.skill-card.teal-card::after{background:linear-gradient(90deg,var(--teal),transparent);}
-.skill-card.blue-card::after{background:linear-gradient(90deg,var(--blue),transparent);}
-.skill-card:hover{border-color:var(--border2);transform:translateY(-4px);}
-.skill-card:hover::after{opacity:1;}
-.sk-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem;}
-.sk-icon.gold{background:rgba(240,180,41,.1);color:var(--gold);}
-.sk-icon.teal{background:rgba(0,201,167,.1);color:var(--teal);}
-.sk-icon.blue{background:rgba(79,142,247,.1);color:var(--blue);}
-.skill-card h3{font-family:var(--head);font-size:.95rem;font-weight:700;margin-bottom:.8rem;}
-.tags{display:flex;flex-wrap:wrap;gap:6px;}
-.tag{
-  font-size:.7rem;padding:3px 10px;border-radius:100px;
-  background:var(--ink3);border:1px solid var(--border);
-  color:var(--text2);font-weight:500;
-}
-
-/* EXPERIENCE */
-#experience{background:var(--ink2);}
-.exp-timeline{margin-top:3rem;position:relative;}
-.exp-timeline::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
-  background:linear-gradient(180deg,var(--gold),var(--teal),transparent);
-  margin-left:0;
-}
-.exp-item{
-  padding:0 0 3rem 2.5rem;position:relative;
-}
-.exp-item:last-child{padding-bottom:0;}
-.exp-item::before{
-  content:'';position:absolute;left:-5px;top:6px;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--gold);border:2px solid var(--ink);
-  box-shadow:0 0 0 3px rgba(240,180,41,.2);
-}
-.exp-period{font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem;}
-.exp-role{font-family:var(--head);font-size:1.2rem;font-weight:700;margin-bottom:.25rem;}
-.exp-company{font-size:.88rem;color:var(--teal);font-weight:600;margin-bottom:1rem;}
-.exp-points{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem;}
-.exp-points li{font-size:.88rem;color:var(--text2);padding-left:1.2rem;position:relative;}
-.exp-points li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.8rem;}
-.exp-badge-row{display:flex;flex-wrap:wrap;gap:6px;}
-.exp-badge{
-  font-size:.68rem;padding:3px 10px;border-radius:100px;
-  background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.2);
-  color:var(--gold);font-weight:600;
-}
-
-/* CERTIFICATIONS */
-#certs{}
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:3rem;}
-.cert-card{
-  background:var(--ink2);border:1px solid var(--border);
-  border-radius:var(--radius);padding:1.3rem;
-  display:flex;align-items:flex-start;gap:12px;
-  transition:border-color .2s,transform .2s;
-}
-.cert-card:hover{border-color:rgba(0,201,167,.3);transform:translateY(-2px);}
-.cert-icon{font-size:1.4rem;flex-shrink:0;}
-.cert-title{font-size:.85rem;font-weight:600;margin-bottom:4px;}
-.cert-issuer{font-size:.73rem;color:var(--text3);}
-
-/* RESUME */
-#resume{background:var(--ink2);}
-.resume-wrap{margin-top:3rem;}
-.resume-hero{
-  background:var(--ink3);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:3rem;
+/* ===== RESUME ===== */
+#resume{background:var(--bg1);}
+.resume-banner{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rl);padding:3rem;
   display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
   position:relative;overflow:hidden;margin-bottom:2rem;
 }
-.resume-hero::before{
-  content:'';position:absolute;bottom:-100px;right:-100px;
-  width:350px;height:350px;border-radius:50%;
-  background:radial-gradient(circle,rgba(240,180,41,.07) 0%,transparent 70%);
+.resume-banner::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent2),var(--teal));
+}
+.rb-glow{
+  position:absolute;bottom:-80px;right:-80px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.08),transparent 70%);
   pointer-events:none;
 }
-.resume-hero::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--gold),var(--teal));
-}
-.resume-title{font-family:var(--head);font-size:1.6rem;font-weight:800;margin-bottom:.6rem;}
-.resume-desc{color:var(--text2);font-size:.95rem;line-height:1.7;max-width:480px;margin-bottom:1.5rem;}
-.resume-meta{display:flex;gap:2rem;}
-.rm-item .rm-lbl{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;}
-.rm-item .rm-val{font-size:.9rem;font-weight:600;}
+.rb-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:.6rem;}
+.rb-desc{color:var(--silver2);font-size:.92rem;line-height:1.7;max-width:480px;margin-bottom:1.5rem;}
+.rb-meta{display:flex;gap:2.5rem;}
+.rmi .rmi-l{font-size:.65rem;color:var(--silver3);text-transform:uppercase;letter-spacing:.07em;}
+.rmi .rmi-v{font-size:.9rem;font-weight:600;color:#fff;}
 .dl-btn{
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:var(--ink);font-weight:800;font-size:1rem;
-  padding:16px 36px;border-radius:100px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent2),var(--teal));
+  color:#fff;font-weight:700;font-size:.95rem;
+  padding:15px 34px;border-radius:100px;border:none;cursor:pointer;
   text-decoration:none;display:inline-flex;align-items:center;gap:10px;
-  white-space:nowrap;transition:transform .2s,opacity .2s;
-  box-shadow:0 8px 32px rgba(240,180,41,.25);
+  white-space:nowrap;
+  box-shadow:0 8px 32px rgba(59,130,246,0.3);
+  transition:transform .2s,box-shadow .2s,opacity .2s;
 }
-.dl-btn:hover{transform:translateY(-2px) scale(1.02);opacity:.9;}
-
-/* RESUME PREVIEW */
-.resume-preview-card{
-  background:var(--ink3);border:1px solid var(--border);
-  border-radius:var(--radius-lg);overflow:hidden;
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(59,130,246,0.4);opacity:.92;}
+.resume-viewer{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rl);overflow:hidden;
 }
-.rp-header{
-  display:flex;align-items:center;justify-content:space-between;
+.rv-bar{
   padding:1rem 1.5rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
 }
-.rp-title-bar{font-size:.85rem;font-weight:600;color:var(--text2);}
-.rp-actions{display:flex;gap:.75rem;}
-.rp-btn{
-  font-size:.75rem;padding:6px 16px;border-radius:100px;border:none;cursor:pointer;font-weight:600;
-  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s;
+.rv-name{font-size:.82rem;color:var(--silver2);font-weight:500;display:flex;align-items:center;gap:8px;}
+.rv-name::before{content:'📄';}
+.rv-actions{display:flex;gap:.75rem;}
+.rv-btn{
+  font-size:.73rem;font-weight:600;padding:6px 16px;border-radius:100px;
+  text-decoration:none;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:opacity .2s;
 }
-.rp-btn.primary{background:var(--gold);color:var(--ink);}
-.rp-btn.ghost{background:transparent;color:var(--text2);border:1px solid var(--border2);}
-.rp-btn:hover{opacity:.85;}
-.resume-embed{
-  width:100%;height:700px;border:none;display:block;
-}
-.resume-fallback{
-  padding:3rem;text-align:center;display:none;
-}
-.resume-fallback p{color:var(--text2);margin-bottom:1.5rem;}
+.rv-btn.p{background:linear-gradient(135deg,var(--accent2),var(--teal));color:#fff;}
+.rv-btn.s{background:transparent;color:var(--silver2);border:1px solid var(--border2);}
+.rv-btn:hover{opacity:.8;}
+.resume-iframe{width:100%;height:680px;border:none;display:block;}
 
-/* SOCIAL MEDIA */
-#social{background:var(--ink);}
-.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem;}
-.social-card{
-  border-radius:var(--radius-lg);padding:2rem;
+/* ===== SOCIAL ===== */
+#social{}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin-top:3.5rem;}
+.soc-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rl);padding:2rem;
   text-decoration:none;color:var(--text);
-  display:flex;flex-direction:column;gap:1.2rem;
-  border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:1.3rem;
   transition:transform .25s,border-color .25s,box-shadow .25s;
   position:relative;overflow:hidden;
-  background:var(--ink2);
 }
-.social-card:hover{transform:translateY(-6px);}
-.social-card.linkedin:hover{border-color:#0077b5;box-shadow:0 16px 48px rgba(0,119,181,.15);}
-.social-card.github:hover{border-color:#6e5494;box-shadow:0 16px 48px rgba(110,84,148,.15);}
-.social-card.youtube:hover{border-color:#ff0000;box-shadow:0 16px 48px rgba(255,0,0,.15);}
-.social-card.email:hover{border-color:var(--gold);box-shadow:0 16px 48px rgba(240,180,41,.12);}
-.sc-icon{
-  width:52px;height:52px;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.6rem;flex-shrink:0;
+.soc-card::before{
+  content:'';position:absolute;inset:0;opacity:0;
+  transition:opacity .25s;border-radius:var(--rl);
 }
-.sc-icon.li{background:rgba(0,119,181,.12);}
-.sc-icon.gh{background:rgba(110,84,148,.12);}
-.sc-icon.yt{background:rgba(255,0,0,.1);}
-.sc-icon.em{background:rgba(240,180,41,.1);}
-.sc-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px;}
-.sc-label.li{color:#0077b5;}.sc-label.gh{color:#9f8ec8;}.sc-label.yt{color:#ff4444;}.sc-label.em{color:var(--gold);}
-.sc-name{font-family:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:.4rem;}
-.sc-desc{font-size:.82rem;color:var(--text2);line-height:1.6;}
-.sc-arrow{
-  margin-top:auto;display:flex;align-items:center;gap:6px;
-  font-size:.8rem;font-weight:600;
+.soc-card:hover{transform:translateY(-6px);}
+.soc-card.li:hover{border-color:rgba(0,119,181,0.4);box-shadow:0 20px 60px rgba(0,119,181,0.12);}
+.soc-card.li::before{background:radial-gradient(ellipse at top left, rgba(0,119,181,0.08),transparent 60%);}
+.soc-card.gh:hover{border-color:rgba(139,92,246,0.4);box-shadow:0 20px 60px rgba(139,92,246,0.1);}
+.soc-card.gh::before{background:radial-gradient(ellipse at top left, rgba(139,92,246,0.08),transparent 60%);}
+.soc-card.yt:hover{border-color:rgba(255,0,0,0.35);box-shadow:0 20px 60px rgba(255,0,0,0.1);}
+.soc-card.yt::before{background:radial-gradient(ellipse at top left, rgba(255,0,0,0.07),transparent 60%);}
+.soc-card.em:hover{border-color:rgba(99,179,237,0.35);box-shadow:0 20px 60px rgba(99,179,237,0.1);}
+.soc-card.em::before{background:radial-gradient(ellipse at top left, rgba(99,179,237,0.07),transparent 60%);}
+.soc-card:hover::before{opacity:1;}
+.soc-icon{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.soc-icon.li{background:rgba(0,119,181,0.12);}
+.soc-icon.gh{background:rgba(139,92,246,0.1);}
+.soc-icon.yt{background:rgba(255,0,0,0.08);}
+.soc-icon.em{background:rgba(99,179,237,0.08);}
+.soc-platform{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.soc-platform.li{color:#0a8fda;}.soc-platform.gh{color:#a78bfa;}.soc-platform.yt{color:#ff4444;}.soc-platform.em{color:var(--accent);}
+.soc-name{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;}
+.soc-desc{font-size:.8rem;color:var(--silver2);line-height:1.65;}
+.soc-cta{
+  margin-top:auto;font-size:.78rem;font-weight:600;
+  display:flex;align-items:center;gap:6px;
   transition:gap .2s;
 }
-.social-card:hover .sc-arrow{gap:10px;}
-.sc-arrow.li{color:#0077b5;}.sc-arrow.gh{color:#9f8ec8;}.sc-arrow.yt{color:#ff4444;}.sc-arrow.em{color:var(--gold);}
+.soc-cta.li{color:#0a8fda;}.soc-cta.gh{color:#a78bfa;}.soc-cta.yt{color:#ff4444;}.soc-cta.em{color:var(--accent);}
+.soc-card:hover .soc-cta{gap:10px;}
 
-/* CONTACT */
-#contact{background:var(--ink2);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
+/* ===== CONTACT ===== */
+#contact{background:var(--bg1);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3.5rem;}
 .contact-links{display:flex;flex-direction:column;gap:1rem;}
-.contact-link{
-  background:var(--ink3);border:1px solid var(--border);
-  border-radius:var(--radius);padding:1.2rem 1.5rem;
+.clink{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.2rem 1.5rem;
   display:flex;align-items:center;gap:1rem;
-  text-decoration:none;color:var(--text);
+  text-decoration:none;color:var(--silver);
   transition:border-color .2s,transform .2s;
 }
-.contact-link:hover{border-color:var(--gold);transform:translateX(4px);}
-.cl-icon{font-size:1.3rem;}
-.cl-label{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
-.cl-val{font-size:.9rem;font-weight:500;}
-.avail-card{
-  background:linear-gradient(135deg,rgba(240,180,41,.06),rgba(0,201,167,.06));
-  border:1px solid rgba(240,180,41,.15);
-  border-radius:var(--radius-lg);padding:2rem;
+.clink:hover{border-color:var(--border3);transform:translateX(5px);color:#fff;}
+.clink-icon{font-size:1.2rem;}
+.clink-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--silver3);}
+.clink-val{font-size:.88rem;font-weight:500;}
+.avail-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rl);padding:2.2rem;
   display:flex;flex-direction:column;gap:1.5rem;
+  position:relative;overflow:hidden;
 }
-.avail-status{display:flex;align-items:center;gap:10px;}
-.avail-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);animation:glow-pulse 2s infinite;}
-.avail-text{font-weight:700;color:var(--teal);font-size:.95rem;}
-.avail-desc{color:var(--text2);font-size:.88rem;line-height:1.7;}
+.avail-box::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent2),var(--teal));
+}
+.avail-row{display:flex;align-items:center;gap:10px;}
+.avail-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite;}
+.avail-label{font-weight:600;color:var(--teal);font-size:.9rem;}
+.avail-body{font-size:.85rem;color:var(--silver2);line-height:1.75;}
 .loc-tags{display:flex;flex-wrap:wrap;gap:6px;}
-.loc-tag{font-size:.7rem;padding:4px 12px;border-radius:100px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text2);}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-items:center;justify-content:space-between;}
-.footer-logo{font-family:var(--head);font-size:1.1rem;font-weight:800;background:linear-gradient(120deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.footer-copy{font-size:.78rem;color:var(--text3);}
-.footer-links{display:flex;gap:1.5rem;}
-.footer-links a{font-size:.78rem;color:var(--text3);text-decoration:none;transition:color .2s;}
-.footer-links a:hover{color:var(--gold);}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-/* RESPONSIVE */
-@media(max-width:960px){
-  .hero-inner{grid-template-columns:1fr;}.hero-card{display:none;}
-  .about-grid{grid-template-columns:1fr;}
-  .contact-grid{grid-template-columns:1fr;}
-  .resume-hero{grid-template-columns:1fr;text-align:center;}.resume-meta{justify-content:center;}
+.loc-tag{
+  font-size:.68rem;padding:4px 12px;border-radius:100px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  color:var(--silver2);
 }
-@media(max-width:640px){
+
+/* ===== FOOTER ===== */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:1;
+}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+.footer-brand span{color:var(--accent);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.75rem;color:var(--silver3);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+.footer-copy{font-size:.73rem;color:var(--silver3);}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  .hero-wrap{grid-template-columns:1fr;}.hero-right{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .exp-item{grid-template-columns:1fr;gap:1rem;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .resume-banner{grid-template-columns:1fr;text-align:center;}.rb-meta{justify-content:center;}
+}
+@media(max-width:620px){
   .nav-links{display:none;}.hamburger{display:flex;}
   .hero-stats{flex-wrap:wrap;gap:1.5rem;}
-  footer{flex-direction:column;gap:.75rem;text-align:center;}.footer-links{justify-content:center;}
   section{padding:80px 5%;}
-  .resume-embed{height:500px;}
+  footer{flex-direction:column;gap:.75rem;text-align:center;}.footer-links{justify-content:center;}
+  .resume-iframe{height:480px;}
+  .hero-name{letter-spacing:-1.5px;}
 }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="navbar">
-  <span class="nav-logo">RT.</span>
+<nav id="nav">
+  <a href="#" class="nav-logo">RT<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -411,12 +562,10 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
     <li><a href="#social">Social</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="Ravindra_Tripathi_Resume.pdf" download class="nav-cta">Download CV</a>
-  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <a href="Ravindra_Tripathi_Resume.pdf" download class="nav-hire">Download CV</a>
+  <button class="hamburger" id="hbtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
-<div class="mobile-menu" id="mobileMenu">
+<div class="mob-menu" id="mobMenu">
   <a href="#about" onclick="closeMM()">About</a>
   <a href="#skills" onclick="closeMM()">Skills</a>
   <a href="#experience" onclick="closeMM()">Experience</a>
@@ -428,57 +577,95 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">Open to Global &amp; Remote Opportunities</div>
+  <div class="aurora"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-kicker">Open to Global &amp; Remote Opportunities</div>
       <h1 class="hero-name">
         Ravindra<br/>
-        <span class="line2">Tripathi</span>
+        <span class="accent-name">Tripathi</span>
       </h1>
-      <p class="hero-role"><span id="typed">SAP ABAP &amp; RAP Developer</span></p>
-      <p class="hero-desc">
-        Building scalable, cloud-ready enterprise applications on SAP S/4HANA using RESTful ABAP Programming Model, CDS Views, OData V4 and SAP BTP. Currently at <strong style="color:var(--text)">HCLTech</strong> — delivering production-grade billing solutions.
+      <p class="hero-role-line">
+        <strong id="typed-text">SAP ABAP &amp; RAP Developer</strong>
+        &nbsp;·&nbsp; HCLTech, Lucknow
       </p>
-      <div class="hero-btns">
-        <a href="#contact" class="btn-gold">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      <p class="hero-desc">
+        Building <em>scalable, cloud-ready</em> enterprise applications on SAP S/4HANA using
+        RESTful ABAP Programming Model, CDS Views, OData V4 and SAP BTP.
+        3+ years of hands-on experience delivering production-grade billing solutions
+        with <em>99%+ SLA uptime</em>.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
           Hire Me
         </a>
-        <a href="Ravindra_Tripathi_Resume.pdf" download class="btn-ghost">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <a href="Ravindra_Tripathi_Resume.pdf" download class="btn-outline">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume
         </a>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-val" id="c-exp">0</div><div class="stat-lbl">Years Exp.</div></div>
-        <div><div class="stat-val" id="c-tech">0</div><div class="stat-lbl">Technologies</div></div>
-        <div><div class="stat-val" id="c-sla">0</div><div class="stat-lbl">SLA Uptime %</div></div>
-        <div><div class="stat-val" id="c-proj">0</div><div class="stat-lbl">Projects</div></div>
+        <div class="hs-item">
+          <div class="hs-num"><span id="cnt-yr">0</span><span>+</span></div>
+          <div class="hs-label">Years Experience</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num"><span id="cnt-tech">0</span><span>+</span></div>
+          <div class="hs-label">Technologies</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-num"><span id="cnt-sla">0</span><span>%</span></div>
+          <div class="hs-label">SLA Uptime</div>
+        </div>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="hc-header">
-        <div class="hc-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-        <span class="hc-fname">ZBP_BILLING_RAP.abap</span>
-      </div>
-      <div class="hc-body">
-        <div><span class="cm">* RAP Managed BO — S/4HANA Billing</span></div>
-        <div><span class="kw">DEFINE ROOT ENTITY</span> <span class="nm">ZBillingDocument</span></div>
-        <div>&nbsp;&nbsp;<span class="kw">WITH</span> <span class="tp">DRAFT</span>;</div>
-        <div>&nbsp;</div>
-        <div>&nbsp;&nbsp;<span class="kw">ASSOCIATION</span> [0..*] <span class="fn">to_Items</span></div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">ON</span> $projection.BillingDoc</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= to_Items.BillingDoc;</div>
-        <div>&nbsp;</div>
-        <div>&nbsp;&nbsp;<span class="kw">ACTIONS</span> <span class="fn">release_billing</span></div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">RESULT</span> [1] <span class="tp">$self</span>;</div>
-        <div>&nbsp;</div>
-        <div>&nbsp;&nbsp;<span class="kw">VALIDATIONS</span> <span class="fn">check_partner</span></div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">ON SAVE</span>;</div>
-        <div>&nbsp;</div>
-        <div><span class="cm">* OData V4 → Fiori Elements ✓</span></div>
-        <div><span class="cm">* CDS Optimized ✓ SLA: 99%+ </span><span class="cursor"></span></div>
+
+    <div class="hero-right">
+      <div class="profile-card">
+        <div class="pc-top">
+          <div class="pc-avatar">RT</div>
+          <div class="pc-info">
+            <h3>Ravindra Tripathi</h3>
+            <p>SAP ABAP &amp; RAP Developer</p>
+            <p class="pc-company">HCLTech · Lucknow, India</p>
+          </div>
+        </div>
+        <div class="pc-skills">
+          <div class="pcs-label">Core Technologies</div>
+          <div class="pcs-grid">
+            <span class="pcs-tag">SAP RAP</span>
+            <span class="pcs-tag">CDS Views</span>
+            <span class="pcs-tag">OData V4</span>
+            <span class="pcs-tag">SAP BTP</span>
+            <span class="pcs-tag">ABAP Cloud</span>
+            <span class="pcs-tag">S/4HANA</span>
+            <span class="pcs-tag">Fiori Elements</span>
+          </div>
+        </div>
+        <div class="pc-metrics">
+          <div class="pcm-item">
+            <div class="pcm-val">3+</div>
+            <div class="pcm-lbl">Yrs Exp</div>
+          </div>
+          <div class="pcm-item">
+            <div class="pcm-val">99%</div>
+            <div class="pcm-lbl">SLA Rate</div>
+          </div>
+          <div class="pcm-item">
+            <div class="pcm-val">SD-BIL</div>
+            <div class="pcm-lbl">Domain</div>
+          </div>
+          <div class="pcm-item">
+            <div class="pcm-val">V4</div>
+            <div class="pcm-lbl">OData</div>
+          </div>
+        </div>
+        <div class="pc-avail">
+          <div class="pa-dot"></div>
+          <div class="pa-text">Open to remote &amp; global roles worldwide</div>
+        </div>
       </div>
     </div>
   </div>
@@ -486,59 +673,43 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="s-inner">
-    <div class="s-eyebrow">Who I Am</div>
-    <h2 class="s-title">Professional Summary</h2>
+  <div class="s-wrap">
+    <div class="s-tag">Who I Am</div>
+    <h2 class="s-h">Professional Summary</h2>
     <div class="about-grid">
-      <div class="about-text reveal">
+      <div class="about-body reveal">
         <p>
-          SAP ABAP and RAP Developer with <strong>3+ years of experience</strong> in SAP S/4HANA development, support, and automation. I specialize in modern SAP development — building scalable, cloud-ready applications using SAP RAP (Managed & Unmanaged), CDS Views, OData V2/V4 Services, SAP BTP, and ABAP Cloud — technologies that are rapidly replacing legacy SAP development worldwide.
+          SAP ABAP and RAP Developer with <strong>3+ years of experience</strong> in SAP S/4HANA development, support, and automation. I specialize in modern SAP development — building scalable, cloud-ready applications using SAP RAP (Managed &amp; Unmanaged), CDS Views, OData V2/V4 Services, SAP BTP, and ABAP Cloud — technologies that are rapidly replacing legacy SAP development worldwide.
         </p>
         <p>
-          Currently at <strong>HCLTech</strong>, I develop and maintain RAP-based Fiori applications supporting S/4HANA Billing (SD module), optimize CDS View performance for large enterprise datasets, build OData V4 services consumed by Fiori Elements apps, and resolve production incidents within strict SLA frameworks in Agile environments.
+          Currently at <strong>HCLTech</strong>, I develop and maintain RAP-based Fiori applications supporting S/4HANA Billing (SD-BIL module), optimize CDS View performance for large enterprise datasets, build OData V4 services consumed by Fiori Elements apps, and resolve production incidents within strict SLA frameworks in Agile environments.
         </p>
         <p>
-          Proficient in classical ABAP, RESTful Application Programming (RAP), CDS Views, OData services, and SAP Fiori development. Skilled in designing custom database objects, debugging complex programs, and delivering scalable solutions aligned with enterprise requirements. Strong collaborator with functional teams and a track record of improving business process efficiency through automation and clean code practices.
+          Skilled in designing custom database objects, debugging complex programs, and delivering scalable solutions aligned with enterprise requirements. Strong collaborator with functional teams with a track record of improving business process efficiency through automation and clean code practices.
         </p>
-        <div style="margin-top:1.5rem;">
-          <a href="#contact" class="btn-gold" style="display:inline-flex;">Get in Touch →</a>
+        <div style="margin-top:1.8rem;">
+          <a href="Ravindra_Tripathi_Resume.pdf" download class="btn-primary" style="display:inline-flex;font-size:.85rem;padding:11px 26px;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
         </div>
       </div>
-      <div class="about-highlights reveal">
-        <div class="ah-item">
-          <div class="ah-icon">⚡</div>
-          <div>
-            <div class="ah-title">Production-Level RAP Applications</div>
-            <div class="ah-desc">Delivered RAP applications in live S/4HANA environments with 99%+ uptime across billing operations.</div>
-          </div>
+      <div class="about-cards reveal">
+        <div class="acard">
+          <div class="acard-icon">⚡</div>
+          <div><div class="acard-title">Production RAP Applications</div><div class="acard-desc">Delivered RAP applications in live S/4HANA environments with 99%+ uptime across billing operations.</div></div>
         </div>
-        <div class="ah-item">
-          <div class="ah-icon">🌐</div>
-          <div>
-            <div class="ah-title">OData V4 & Fiori Integration</div>
-            <div class="ah-desc">Built OData V4 services integrated with Fiori Elements for enterprise users end-to-end.</div>
-          </div>
+        <div class="acard">
+          <div class="acard-icon">🌐</div>
+          <div><div class="acard-title">OData V4 & Fiori Integration</div><div class="acard-desc">Built end-to-end OData V4 services integrated with Fiori Elements for enterprise users.</div></div>
         </div>
-        <div class="ah-item">
-          <div class="ah-icon">🚀</div>
-          <div>
-            <div class="ah-title">CDS Performance Optimization</div>
-            <div class="ah-desc">Reduced CDS View query execution time through annotation and join optimization for large datasets.</div>
-          </div>
+        <div class="acard">
+          <div class="acard-icon">🔍</div>
+          <div><div class="acard-title">CDS Performance Optimization</div><div class="acard-desc">Reduced CDS View execution time through annotation and join optimization for large datasets.</div></div>
         </div>
-        <div class="ah-item">
-          <div class="ah-icon">🏢</div>
-          <div>
-            <div class="ah-title">Global MNC Experience</div>
-            <div class="ah-desc">Worked across Agile teams at global MNCs — HCLTech, Merkle (dentsu), and as freelance consultant.</div>
-          </div>
-        </div>
-        <div class="ah-item">
-          <div class="ah-icon">🌍</div>
-          <div>
-            <div class="ah-title">Open to Global Opportunities</div>
-            <div class="ah-desc">Available for remote, contract, and permanent roles in Germany, UAE, UK, Canada, Singapore, Australia, USA.</div>
-          </div>
+        <div class="acard">
+          <div class="acard-icon">🏢</div>
+          <div><div class="acard-title">Global MNC Experience</div><div class="acard-desc">Worked across Agile teams at HCLTech, Merkle (dentsu), and as a freelance SAP consultant.</div></div>
         </div>
       </div>
     </div>
@@ -547,68 +718,69 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- SKILLS -->
 <section id="skills">
-  <div class="s-inner">
-    <div class="s-eyebrow">Core Expertise</div>
-    <h2 class="s-title">Technical Skills</h2>
-    <p class="s-sub">Modern SAP development stack covering cloud-ready RESTful programming, CDS, OData, and classic ABAP.</p>
+  <div class="s-wrap">
+    <div class="s-tag">Core Expertise</div>
+    <h2 class="s-h">Technical Skills</h2>
+    <p class="s-sub">Modern SAP development stack — from cloud-ready RESTful ABAP to classic development and database optimization.</p>
     <div class="skills-grid">
-      <div class="skill-card gold-card reveal">
-        <div class="sk-icon gold">⚡</div>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-blue">⚡</div>
         <h3>SAP RAP</h3>
-        <div class="tags">
-          <span class="tag">Managed Scenarios</span><span class="tag">Unmanaged Scenarios</span>
-          <span class="tag">BO Modeling</span><span class="tag">Behavior Definitions</span>
-          <span class="tag">Behavior Implementations</span><span class="tag">Projections</span>
-          <span class="tag">Service Binding</span>
+        <div class="stags">
+          <span class="stag">Managed Scenarios</span><span class="stag">Unmanaged Scenarios</span>
+          <span class="stag">BO Modeling</span><span class="stag">Behavior Definitions</span>
+          <span class="stag">Behavior Implementations</span><span class="stag">Projections</span>
+          <span class="stag">Service Binding</span><span class="stag">Draft Handling</span>
         </div>
       </div>
-      <div class="skill-card teal-card reveal">
-        <div class="sk-icon teal">🔍</div>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-cyan">🔍</div>
         <h3>CDS Views</h3>
-        <div class="tags">
-          <span class="tag">Basic & Composite Views</span><span class="tag">Associations</span>
-          <span class="tag">@AbapCatalog</span><span class="tag">@Analytics</span>
-          <span class="tag">@UI @Consumption</span><span class="tag">Access Controls (DCL)</span>
-          <span class="tag">VDM</span><span class="tag">Virtual Elements</span>
+        <div class="stags">
+          <span class="stag">Basic & Composite Views</span><span class="stag">Associations</span>
+          <span class="stag">@AbapCatalog</span><span class="stag">@Analytics</span>
+          <span class="stag">@UI</span><span class="stag">@Consumption</span>
+          <span class="stag">Access Controls (DCL)</span><span class="stag">VDM</span>
         </div>
       </div>
-      <div class="skill-card blue-card reveal">
-        <div class="sk-icon blue">🌐</div>
-        <h3>OData Services</h3>
-        <div class="tags">
-          <span class="tag">OData V2</span><span class="tag">OData V4</span>
-          <span class="tag">End-to-End Creation</span><span class="tag">Fiori Elements</span>
-          <span class="tag">REST APIs</span><span class="tag">webMethods</span>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-violet">🌐</div>
+        <h3>OData & Integration</h3>
+        <div class="stags">
+          <span class="stag">OData V2</span><span class="stag">OData V4</span>
+          <span class="stag">End-to-End Creation</span><span class="stag">Fiori Elements</span>
+          <span class="stag">REST APIs</span><span class="stag">webMethods</span>
+          <span class="stag">Middleware Integration</span>
         </div>
       </div>
-      <div class="skill-card gold-card reveal">
-        <div class="sk-icon gold">☁️</div>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-blue">☁️</div>
         <h3>SAP BTP & Cloud</h3>
-        <div class="tags">
-          <span class="tag">SAP BTP</span><span class="tag">ABAP Cloud</span>
-          <span class="tag">S/4HANA</span><span class="tag">SAP ECC</span>
-          <span class="tag">Fiori / UI5 (basics)</span>
+        <div class="stags">
+          <span class="stag">SAP BTP</span><span class="stag">ABAP Cloud</span>
+          <span class="stag">S/4HANA</span><span class="stag">SAP ECC</span>
+          <span class="stag">Fiori / UI5 (basics)</span><span class="stag">ABAP OOP</span>
         </div>
       </div>
-      <div class="skill-card teal-card reveal">
-        <div class="sk-icon teal">📄</div>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-cyan">📄</div>
         <h3>Classic ABAP</h3>
-        <div class="tags">
-          <span class="tag">ALV Reports</span><span class="tag">Smart Forms</span>
-          <span class="tag">SAP Scripts</span><span class="tag">User Exits</span>
-          <span class="tag">BADIs / BAPIs</span><span class="tag">Function Modules</span>
-          <span class="tag">Enhancement Spots</span><span class="tag">SE93</span>
-          <span class="tag">SM36/SM37 Jobs</span>
+        <div class="stags">
+          <span class="stag">ALV Reports</span><span class="stag">Smart Forms</span>
+          <span class="stag">SAP Scripts</span><span class="stag">User Exits</span>
+          <span class="stag">BADIs / BAPIs</span><span class="stag">Function Modules</span>
+          <span class="stag">Enhancement Spots</span><span class="stag">SE93</span>
+          <span class="stag">SM36/SM37</span>
         </div>
       </div>
-      <div class="skill-card blue-card reveal">
-        <div class="sk-icon blue">🗄️</div>
+      <div class="skill-card reveal">
+        <div class="sk-icon sk-violet">🗄️</div>
         <h3>Database & Tools</h3>
-        <div class="tags">
-          <span class="tag">HANA SQL</span><span class="tag">Open SQL</span>
-          <span class="tag">ADBC</span><span class="tag">Transparent Tables</span>
-          <span class="tag">Eclipse ADT</span><span class="tag">SAP GUI</span>
-          <span class="tag">JIRA</span><span class="tag">MS Excel</span>
+        <div class="stags">
+          <span class="stag">HANA SQL</span><span class="stag">Open SQL</span>
+          <span class="stag">ADBC</span><span class="stag">Transparent Tables</span>
+          <span class="stag">Cluster Tables</span><span class="stag">Eclipse ADT</span>
+          <span class="stag">JIRA</span><span class="stag">MS Excel</span>
         </div>
       </div>
     </div>
@@ -617,76 +789,97 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="s-inner">
-    <div class="s-eyebrow">Career Journey</div>
-    <h2 class="s-title">Professional Experience</h2>
-    <p class="s-sub">3+ years delivering enterprise-grade SAP solutions across global organizations.</p>
-    <div class="exp-timeline">
+  <div class="s-wrap">
+    <div class="s-tag">Career Journey</div>
+    <h2 class="s-h">Professional Experience</h2>
+    <p class="s-sub">3+ years delivering enterprise-grade SAP solutions across global MNCs and as an independent consultant.</p>
+    <div class="exp-list">
 
       <div class="exp-item reveal">
-        <div class="exp-period">Dec 2024 – Present · 1 yr 7 mos</div>
-        <div class="exp-role">Software Developer — SAP ABAP & RAP</div>
-        <div class="exp-company">HCLTech · Lucknow, Uttar Pradesh</div>
-        <ul class="exp-points">
-          <li>Provide development and operational support for SAP S/4HANA Billing module (SD-BIL), ensuring smooth end-to-end billing operations.</li>
-          <li>Develop and enhance RAP-based Business Objects (managed scenarios) including Behavior Definitions, Behavior Implementations, and OData V4 Service Bindings for Fiori apps.</li>
-          <li>Create and optimize CDS Views with UI, Consumption, and Analytics annotations to support embedded analytics and Fiori List Reports.</li>
-          <li>Debug and enhance custom ABAP Reports, Smart Forms, and User Exits/BADIs to meet evolving business requirements.</li>
-          <li>Handle incident tickets and change requests within SLA timelines; perform root-cause analysis on data flow and billing process issues.</li>
-          <li>Collaborate with functional consultants to translate business requirements into technical specifications and deliver working solutions.</li>
-          <li>Support data migration and extraction tasks using ABAP programs and custom CDS Views.</li>
-        </ul>
-        <div class="exp-badge-row">
-          <span class="exp-badge">SAP RAP</span><span class="exp-badge">CDS Views</span><span class="exp-badge">OData V4</span>
-          <span class="exp-badge">SAP BTP</span><span class="exp-badge">ABAP Cloud</span><span class="exp-badge">Fiori Elements</span><span class="exp-badge">S/4HANA</span>
+        <div class="exp-left">
+          <div class="exp-period">Dec 2024 – Present</div>
+          <div class="exp-co">HCLTech</div>
+          <div class="exp-loc">Lucknow, UP</div>
+          <span class="exp-badge">Current Role</span>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Software Developer — SAP ABAP &amp; RAP</div>
+          <ul class="exp-pts">
+            <li>Provide development and operational support for SAP S/4HANA Billing module (SD-BIL), ensuring smooth end-to-end billing operations.</li>
+            <li>Develop and enhance RAP-based Business Objects (managed scenarios) including Behavior Definitions, Behavior Implementations, and OData V4 Service Bindings for Fiori apps.</li>
+            <li>Create and optimize CDS Views with UI, Consumption, and Analytics annotations to support embedded analytics and Fiori List Reports.</li>
+            <li>Debug and enhance custom ABAP Reports, Smart Forms, and User Exits/BADIs to meet evolving business requirements.</li>
+            <li>Handle incident tickets and change requests within SLA timelines; perform root-cause analysis on data flow and billing process issues.</li>
+            <li>Collaborate with functional consultants to translate business requirements into technical specifications.</li>
+            <li>Support data migration and extraction tasks using ABAP programs and custom CDS Views.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SAP RAP</span><span class="exp-tag">CDS Views</span><span class="exp-tag">OData V4</span>
+            <span class="exp-tag">SAP BTP</span><span class="exp-tag">ABAP Cloud</span><span class="exp-tag">Fiori Elements</span><span class="exp-tag">S/4HANA</span>
+          </div>
         </div>
       </div>
 
       <div class="exp-item reveal">
-        <div class="exp-period">Mar 2024 – Dec 2024 · 9 mos</div>
-        <div class="exp-role">SAP ABAP Developer (Freelance)</div>
-        <div class="exp-company">Self-Employed · Hyderabad, Telangana</div>
-        <ul class="exp-points">
-          <li>Designed and delivered end-to-end custom SAP development solutions for clients across multiple domains.</li>
-          <li>Built custom database tables, data elements, domains, and transaction codes (SE93) for bespoke business applications.</li>
-          <li>Developed RAP-based Fiori applications using unmanaged scenarios for clients with complex legacy data requirements.</li>
-          <li>Scheduled and maintained background jobs (SM36/SM37) and process chains to automate batch operations.</li>
-          <li>Created OData V2/V4 services consumed by SAP Fiori front-end applications for real-time data access.</li>
-          <li>Delivered technical documentation and knowledge-transfer sessions for client development teams.</li>
-        </ul>
-        <div class="exp-badge-row">
-          <span class="exp-badge">RAP Unmanaged</span><span class="exp-badge">Custom Tables</span><span class="exp-badge">Background Jobs</span><span class="exp-badge">OData V2/V4</span><span class="exp-badge">SE93</span>
+        <div class="exp-left">
+          <div class="exp-period">Mar 2024 – Dec 2024</div>
+          <div class="exp-co">Self-Employed</div>
+          <div class="exp-loc">Hyderabad, Telangana</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">SAP ABAP Developer (Freelance)</div>
+          <ul class="exp-pts">
+            <li>Designed and delivered end-to-end custom SAP development solutions for clients across multiple domains.</li>
+            <li>Built custom database tables, data elements, domains, and transaction codes (SE93) for bespoke business applications.</li>
+            <li>Developed RAP-based Fiori applications using unmanaged scenarios for clients with complex legacy data requirements.</li>
+            <li>Scheduled and maintained background jobs (SM36/SM37) and process chains to automate batch operations.</li>
+            <li>Created OData V2/V4 services consumed by SAP Fiori front-end applications for real-time data access.</li>
+            <li>Delivered technical documentation and knowledge-transfer sessions for client development teams.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">RAP Unmanaged</span><span class="exp-tag">Custom Tables</span><span class="exp-tag">Background Jobs</span><span class="exp-tag">OData V2/V4</span>
+          </div>
         </div>
       </div>
 
       <div class="exp-item reveal">
-        <div class="exp-period">Sep 2023 – Dec 2023 · 4 mos</div>
-        <div class="exp-role">Associate Analyst</div>
-        <div class="exp-company">Merkle (dentsu) · Mumbai, Maharashtra</div>
-        <ul class="exp-points">
-          <li>Performed SQL-based data extraction, transformation, and reporting to support e-commerce analytics initiatives.</li>
-          <li>Used Excel (advanced formulas, pivot tables) for business data analysis and management reporting.</li>
-          <li>Contributed to data quality checks, reconciliation, and operational validation tasks within project timelines.</li>
-          <li>Documented technical processes and SOPs improving knowledge transfer and operational consistency.</li>
-        </ul>
-        <div class="exp-badge-row">
-          <span class="exp-badge">SQL</span><span class="exp-badge">Advanced Excel</span><span class="exp-badge">Data Analysis</span><span class="exp-badge">Agile</span>
+        <div class="exp-left">
+          <div class="exp-period">Sep 2023 – Dec 2023</div>
+          <div class="exp-co">Merkle (dentsu)</div>
+          <div class="exp-loc">Mumbai, Maharashtra</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Associate Analyst</div>
+          <ul class="exp-pts">
+            <li>Performed SQL-based data extraction, transformation, and reporting to support e-commerce analytics initiatives.</li>
+            <li>Used Excel (advanced formulas, pivot tables) for business data analysis and management reporting.</li>
+            <li>Contributed to data quality checks, reconciliation, and operational validation tasks within project timelines.</li>
+            <li>Documented technical processes and SOPs, improving knowledge transfer and operational consistency.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SQL</span><span class="exp-tag">Advanced Excel</span><span class="exp-tag">Data Analysis</span><span class="exp-tag">Agile</span>
+          </div>
         </div>
       </div>
 
       <div class="exp-item reveal">
-        <div class="exp-period">Jan 2022 – Sep 2023 · 1 yr 9 mos</div>
-        <div class="exp-role">Consultant</div>
-        <div class="exp-company">Merkle (dentsu) · Mumbai, Maharashtra</div>
-        <ul class="exp-points">
-          <li>Managed client incident queues with SLA-driven resolution, achieving consistent on-time closure rates.</li>
-          <li>Conducted staging, QA checks, and inventory reconciliation for e-commerce platform operations.</li>
-          <li>Assisted in tool enhancements and routine operational validations to maintain platform stability.</li>
-          <li>Coordinated with cross-functional teams to escalate and resolve critical business issues.</li>
-          <li>Built SAP ABAP programs (reports, enhancements, data extraction routines) to support operational efficiency.</li>
-        </ul>
-        <div class="exp-badge-row">
-          <span class="exp-badge">SAP ABAP</span><span class="exp-badge">Incident Management</span><span class="exp-badge">SLA</span><span class="exp-badge">Agile</span><span class="exp-badge">Process Optimization</span>
+        <div class="exp-left">
+          <div class="exp-period">Jan 2022 – Sep 2023</div>
+          <div class="exp-co">Merkle (dentsu)</div>
+          <div class="exp-loc">Mumbai, Maharashtra</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Consultant</div>
+          <ul class="exp-pts">
+            <li>Managed client incident queues with SLA-driven resolution, achieving consistent on-time closure rates.</li>
+            <li>Conducted staging, QA checks, and inventory reconciliation for e-commerce platform operations.</li>
+            <li>Assisted in tool enhancements and routine operational validations to maintain platform stability.</li>
+            <li>Coordinated with cross-functional teams to escalate and resolve critical business issues.</li>
+            <li>Built SAP ABAP programs (reports, enhancements, data extraction routines) to support operational efficiency.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">SAP ABAP</span><span class="exp-tag">Incident Management</span><span class="exp-tag">SLA</span><span class="exp-tag">Process Optimization</span>
+          </div>
         </div>
       </div>
 
@@ -696,138 +889,115 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- CERTIFICATIONS -->
 <section id="certs">
-  <div class="s-inner">
-    <div class="s-eyebrow">Learning & Growth</div>
-    <h2 class="s-title">Certifications & Education</h2>
-    <p class="s-sub">Continuous learning through industry-recognized certifications and training programs.</p>
+  <div class="s-wrap">
+    <div class="s-tag">Credentials</div>
+    <h2 class="s-h">Certifications &amp; Education</h2>
+    <p class="s-sub">Industry-recognized certifications and formal education in computer science and SAP development.</p>
     <div class="certs-grid">
-      <div class="cert-card reveal">
-        <div class="cert-icon">🏆</div>
-        <div><div class="cert-title">SAP ABAP on SAP BTP Cloud</div><div class="cert-issuer">SAP Learning</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon">🔄</div>
-        <div><div class="cert-title">SAP ECC to S/4HANA Transformation</div><div class="cert-issuer">Bluefield / Selective Data Transition</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon">⚙️</div>
-        <div><div class="cert-title">SAP ABAP Basics</div><div class="cert-issuer">HCLTech Internal Certification</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon">📊</div>
-        <div><div class="cert-title">SQL Certification</div><div class="cert-issuer">HackerRank</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon">🤖</div>
-        <div><div class="cert-title">Data Science Foundations Level 1</div><div class="cert-issuer">IBM</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon">🎓</div>
-        <div><div class="cert-title">Bachelor of Computer Application (BCA)</div><div class="cert-issuer">Integral University, Lucknow · Jul 2018 – Nov 2021</div></div>
-      </div>
+      <div class="cert-card reveal"><div class="cert-icon">🏆</div><div><div class="cert-title">SAP ABAP on SAP BTP Cloud</div><div class="cert-issuer">SAP Learning</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🔄</div><div><div class="cert-title">SAP ECC to S/4HANA Transformation</div><div class="cert-issuer">Bluefield / Selective Data Transition</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">⚙️</div><div><div class="cert-title">SAP ABAP Basics</div><div class="cert-issuer">HCLTech Internal Certification</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">📊</div><div><div class="cert-title">SQL Certification</div><div class="cert-issuer">HackerRank</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-title">Data Science Foundations Level 1</div><div class="cert-issuer">IBM</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🎓</div><div><div class="cert-title">Bachelor of Computer Application (BCA)</div><div class="cert-issuer">Integral University, Lucknow · 2018–2021</div></div></div>
     </div>
   </div>
 </section>
 
 <!-- RESUME -->
 <section id="resume">
-  <div class="s-inner">
-    <div class="s-eyebrow">Download</div>
-    <h2 class="s-title">My Resume</h2>
-    <p class="s-sub">View inline or download the full PDF — always up-to-date.</p>
-    <div class="resume-wrap">
-      <div class="resume-hero reveal">
+  <div class="s-wrap">
+    <div class="s-tag">Download</div>
+    <h2 class="s-h">My Resume</h2>
+    <p class="s-sub">Preview inline or download the complete PDF — ready for recruiters and hiring managers.</p>
+    <div style="margin-top:3rem;">
+      <div class="resume-banner reveal">
+        <div class="rb-glow"></div>
         <div>
-          <div class="resume-title">Ravindra Kumar Tripathi</div>
-          <p class="resume-desc">SAP ABAP & RAP Developer with 3+ years of S/4HANA experience. Available for remote, contract, and permanent roles globally.</p>
-          <div class="resume-meta">
-            <div class="rm-item"><div class="rm-lbl">Format</div><div class="rm-val">PDF</div></div>
-            <div class="rm-item"><div class="rm-lbl">Updated</div><div class="rm-val">2025</div></div>
-            <div class="rm-item"><div class="rm-lbl">Pages</div><div class="rm-val">2</div></div>
-            <div class="rm-item"><div class="rm-lbl">Experience</div><div class="rm-val">3+ Years</div></div>
+          <div class="rb-title">Ravindra Kumar Tripathi</div>
+          <p class="rb-desc">SAP ABAP &amp; RAP Developer with 3+ years of S/4HANA experience. Available for remote, contract, and permanent roles globally.</p>
+          <div class="rb-meta">
+            <div class="rmi"><div class="rmi-l">Format</div><div class="rmi-v">PDF</div></div>
+            <div class="rmi"><div class="rmi-l">Updated</div><div class="rmi-v">2025</div></div>
+            <div class="rmi"><div class="rmi-l">Pages</div><div class="rmi-v">2</div></div>
           </div>
         </div>
         <a href="Ravindra_Tripathi_Resume.pdf" download="Ravindra_Tripathi_Resume.pdf" class="dl-btn">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume
         </a>
       </div>
-
-      <div class="resume-preview-card reveal">
-        <div class="rp-header">
-          <span class="rp-title-bar">📄 Ravindra_Tripathi_Resume.pdf</span>
-          <div class="rp-actions">
-            <a href="Ravindra_Tripathi_Resume.pdf" target="_blank" class="rp-btn ghost">Open Full Page ↗</a>
-            <a href="Ravindra_Tripathi_Resume.pdf" download class="rp-btn primary">
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <div class="resume-viewer reveal">
+        <div class="rv-bar">
+          <span class="rv-name">Ravindra_Tripathi_Resume.pdf</span>
+          <div class="rv-actions">
+            <a href="Ravindra_Tripathi_Resume.pdf" target="_blank" class="rv-btn s">Open in New Tab ↗</a>
+            <a href="Ravindra_Tripathi_Resume.pdf" download class="rv-btn p">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download
             </a>
           </div>
         </div>
-        <iframe
-          src="Ravindra_Tripathi_Resume.pdf"
-          class="resume-embed"
-          title="Ravindra Tripathi Resume"
-        ></iframe>
+        <iframe src="Ravindra_Tripathi_Resume.pdf" class="resume-iframe" title="Ravindra Tripathi Resume"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOCIAL MEDIA -->
+<!-- SOCIAL -->
 <section id="social">
-  <div class="s-inner">
-    <div class="s-eyebrow">Find Me Online</div>
-    <h2 class="s-title">Social & Community</h2>
-    <p class="s-sub">Connect with me professionally, follow my SAP content, or drop a message directly.</p>
+  <div class="s-wrap">
+    <div class="s-tag">Find Me Online</div>
+    <h2 class="s-h">Social &amp; Community</h2>
+    <p class="s-sub">Connect professionally, explore my code, watch SAP tutorials, or reach out directly.</p>
     <div class="social-grid">
 
-      <a href="https://www.linkedin.com/in/ravindra512/" target="_blank" rel="noopener" class="social-card linkedin reveal">
-        <div class="sc-icon li">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#0077b5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      <a href="https://www.linkedin.com/in/ravindra512/" target="_blank" rel="noopener" class="soc-card li reveal">
+        <div class="soc-icon li">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#0a8fda"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
         </div>
         <div>
-          <div class="sc-label li">LinkedIn</div>
-          <div class="sc-name">Ravindra Tripathi</div>
-          <div class="sc-desc">Connect with me professionally. View my full work history, endorsements, and SAP community activity.</div>
+          <div class="soc-platform li">LinkedIn</div>
+          <div class="soc-name">Ravindra Tripathi</div>
+          <div class="soc-desc">Connect professionally. View my full career history, endorsements, and SAP community presence. 3+ years of enterprise SAP work showcased.</div>
         </div>
-        <div class="sc-arrow li">Connect on LinkedIn <span>→</span></div>
+        <div class="soc-cta li">Connect on LinkedIn <span>→</span></div>
       </a>
 
-      <a href="https://github.com/Ravindra-sap" target="_blank" rel="noopener" class="social-card github reveal">
-        <div class="sc-icon gh">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#9f8ec8"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      <a href="https://github.com/Ravindra-sap" target="_blank" rel="noopener" class="soc-card gh reveal">
+        <div class="soc-icon gh">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#a78bfa"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         </div>
         <div>
-          <div class="sc-label gh">GitHub</div>
-          <div class="sc-name">Ravindra-sap</div>
-          <div class="sc-desc">Explore my SAP ABAP and RAP code repositories, sample projects, and open-source contributions.</div>
+          <div class="soc-platform gh">GitHub</div>
+          <div class="soc-name">Ravindra-sap</div>
+          <div class="soc-desc">Explore my SAP ABAP and RAP repositories, sample implementations, OData service code, and open-source contributions.</div>
         </div>
-        <div class="sc-arrow gh">View GitHub <span>→</span></div>
+        <div class="soc-cta gh">View on GitHub <span>→</span></div>
       </a>
 
-      <a href="https://www.youtube.com/@Abap2cloud" target="_blank" rel="noopener" class="social-card youtube reveal">
-        <div class="sc-icon yt">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      <a href="https://www.youtube.com/@Abap2cloud" target="_blank" rel="noopener" class="soc-card yt reveal">
+        <div class="soc-icon yt">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </div>
         <div>
-          <div class="sc-label yt">YouTube</div>
-          <div class="sc-name">ABAP2Cloud</div>
-          <div class="sc-desc">Watch SAP ABAP and RAP tutorials, tips, and real-world S/4HANA development content.</div>
+          <div class="soc-platform yt">YouTube</div>
+          <div class="soc-name">ABAP2Cloud</div>
+          <div class="soc-desc">Watch SAP ABAP and RAP tutorials, real-world S/4HANA development walkthroughs, and cloud migration content.</div>
         </div>
-        <div class="sc-arrow yt">Watch on YouTube <span>→</span></div>
+        <div class="soc-cta yt">Watch on YouTube <span>→</span></div>
       </a>
 
-      <a href="mailto:tripathiravindra212@gmail.com" class="social-card email reveal">
-        <div class="sc-icon em">
-          <svg width="28" height="28" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <a href="mailto:tripathiravindra212@gmail.com" class="soc-card em reveal">
+        <div class="soc-icon em">
+          <svg width="26" height="26" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
         <div>
-          <div class="sc-label em">Email</div>
-          <div class="sc-name">Direct Message</div>
-          <div class="sc-desc">Reach me directly at tripathiravindra212@gmail.com for job opportunities, collaborations, or queries.</div>
+          <div class="soc-platform em">Email</div>
+          <div class="soc-name">Direct Contact</div>
+          <div class="soc-desc">Reach me at tripathiravindra212@gmail.com for job opportunities, project collaborations, or any professional inquiries.</div>
         </div>
-        <div class="sc-arrow em">Send Email <span>→</span></div>
+        <div class="soc-cta em">Send Email <span>→</span></div>
       </a>
 
     </div>
@@ -836,52 +1006,28 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="s-inner">
-    <div class="s-eyebrow">Let's Connect</div>
-    <h2 class="s-title">Get in Touch</h2>
-    <p class="s-sub">Open to global remote roles, relocation, and exciting SAP opportunities worldwide.</p>
-    <div class="contact-grid">
+  <div class="s-wrap">
+    <div class="s-tag">Let's Connect</div>
+    <h2 class="s-h">Get in Touch</h2>
+    <p class="s-sub">Open to global remote roles, relocation, and SAP opportunities worldwide. I respond within 24 hours.</p>
+    <div class="contact-wrap">
       <div class="contact-links reveal">
-        <a href="mailto:tripathiravindra212@gmail.com" class="contact-link">
-          <div class="cl-icon">✉️</div>
-          <div><div class="cl-label">Email</div><div class="cl-val">tripathiravindra212@gmail.com</div></div>
-        </a>
-        <a href="tel:+917985381090" class="contact-link">
-          <div class="cl-icon">📱</div>
-          <div><div class="cl-label">Phone</div><div class="cl-val">+91 7985381090</div></div>
-        </a>
-        <a href="https://www.linkedin.com/in/ravindra512/" target="_blank" rel="noopener" class="contact-link">
-          <div class="cl-icon">🔗</div>
-          <div><div class="cl-label">LinkedIn</div><div class="cl-val">linkedin.com/in/ravindra512</div></div>
-        </a>
-        <a href="https://github.com/Ravindra-sap" target="_blank" rel="noopener" class="contact-link">
-          <div class="cl-icon">💻</div>
-          <div><div class="cl-label">GitHub</div><div class="cl-val">github.com/Ravindra-sap</div></div>
-        </a>
-        <a href="https://www.youtube.com/@Abap2cloud" target="_blank" rel="noopener" class="contact-link">
-          <div class="cl-icon">📺</div>
-          <div><div class="cl-label">YouTube</div><div class="cl-val">youtube.com/@Abap2cloud</div></div>
-        </a>
+        <a href="mailto:tripathiravindra212@gmail.com" class="clink"><div class="clink-icon">✉️</div><div><div class="clink-lbl">Email</div><div class="clink-val">tripathiravindra212@gmail.com</div></div></a>
+        <a href="tel:+917985381090" class="clink"><div class="clink-icon">📱</div><div><div class="clink-lbl">Phone</div><div class="clink-val">+91 7985381090</div></div></a>
+        <a href="https://www.linkedin.com/in/ravindra512/" target="_blank" rel="noopener" class="clink"><div class="clink-icon">🔗</div><div><div class="clink-lbl">LinkedIn</div><div class="clink-val">linkedin.com/in/ravindra512</div></div></a>
+        <a href="https://github.com/Ravindra-sap" target="_blank" rel="noopener" class="clink"><div class="clink-icon">💻</div><div><div class="clink-lbl">GitHub</div><div class="clink-val">github.com/Ravindra-sap</div></div></a>
+        <a href="https://www.youtube.com/@Abap2cloud" target="_blank" rel="noopener" class="clink"><div class="clink-icon">📺</div><div><div class="clink-lbl">YouTube</div><div class="clink-val">youtube.com/@Abap2cloud</div></div></a>
       </div>
-      <div class="avail-card reveal">
-        <div class="avail-status">
-          <div class="avail-dot"></div>
-          <div class="avail-text">Open to Opportunities</div>
-        </div>
-        <p class="avail-desc">
-          Currently at HCLTech and actively exploring global remote positions, contract roles, and permanent opportunities in SAP ABAP, RAP, and BTP development. I respond to all professional inquiries within 24 hours.
-        </p>
+      <div class="avail-box reveal">
+        <div class="avail-row"><div class="avail-dot"></div><div class="avail-label">Open to Opportunities</div></div>
+        <p class="avail-body">Currently at HCLTech and actively exploring global remote positions, contract roles, and permanent SAP opportunities. Available for immediate interviews.</p>
         <div>
-          <div class="cl-label" style="margin-bottom:10px;">Open to Relocate / Remote:</div>
+          <div class="clink-lbl" style="margin-bottom:10px;">Open to Relocate / Remote:</div>
           <div class="loc-tags">
-            <span class="loc-tag">🇩🇪 Germany</span>
-            <span class="loc-tag">🇳🇱 Netherlands</span>
-            <span class="loc-tag">🇨🇦 Canada</span>
-            <span class="loc-tag">🇦🇪 UAE</span>
-            <span class="loc-tag">🇬🇧 UK</span>
-            <span class="loc-tag">🇸🇬 Singapore</span>
-            <span class="loc-tag">🇦🇺 Australia</span>
-            <span class="loc-tag">🇺🇸 USA</span>
+            <span class="loc-tag">🇩🇪 Germany</span><span class="loc-tag">🇳🇱 Netherlands</span>
+            <span class="loc-tag">🇨🇦 Canada</span><span class="loc-tag">🇦🇪 UAE</span>
+            <span class="loc-tag">🇬🇧 UK</span><span class="loc-tag">🇸🇬 Singapore</span>
+            <span class="loc-tag">🇦🇺 Australia</span><span class="loc-tag">🇺🇸 USA</span>
             <span class="loc-tag">🌍 Remote</span>
           </div>
         </div>
@@ -891,56 +1037,55 @@ footer{border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-i
 </section>
 
 <footer>
-  <span class="footer-logo">Ravindra Tripathi</span>
+  <span class="footer-brand">Ravindra <span>Tripathi</span></span>
   <div class="footer-links">
     <a href="https://www.linkedin.com/in/ravindra512/" target="_blank">LinkedIn</a>
     <a href="https://github.com/Ravindra-sap" target="_blank">GitHub</a>
     <a href="https://www.youtube.com/@Abap2cloud" target="_blank">YouTube</a>
   </div>
-  <span class="footer-copy">© 2026 · SAP ABAP & RAP Developer · Lucknow, India</span>
+  <span class="footer-copy">© 2026 · Lucknow, India</span>
 </footer>
 
 <script>
 /* TYPEWRITER */
 const roles=['SAP ABAP & RAP Developer','SAP BTP Developer','CDS Views Specialist','OData V4 Engineer','S/4HANA Expert','ABAP Cloud Developer'];
 let ri=0,ci=0,del=false;
-const tel=document.getElementById('typed');
+const tel=document.getElementById('typed-text');
 function tw(){
   const cur=roles[ri];
-  if(!del){tel.textContent=cur.slice(0,ci+1);ci++;if(ci===cur.length){del=true;setTimeout(tw,2200);return;}}
+  if(!del){tel.textContent=cur.slice(0,ci+1);ci++;if(ci===cur.length){del=true;setTimeout(tw,2400);return;}}
   else{tel.textContent=cur.slice(0,ci-1);ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;}}
-  setTimeout(tw,del?45:85);
+  setTimeout(tw,del?40:80);
 }
 tw();
 
 /* COUNTERS */
-function animCount(id,target,suffix=''){
+function cnt(id,target){
   const el=document.getElementById(id);
-  let v=0;const dur=1800,step=16,inc=target/(dur/step);
-  const t=setInterval(()=>{v+=inc;if(v>=target){v=target;clearInterval(t);}el.textContent=Math.floor(v)+suffix;},step);
+  let v=0;const d=1600,s=16,inc=target/(d/s);
+  const t=setInterval(()=>{v+=inc;if(v>=target){v=target;clearInterval(t);}el.textContent=Math.floor(v);},s);
 }
 let started=false;
-function maybeCount(){
+function maybeStart(){
   if(started)return;
-  const h=document.getElementById('hero');
-  if(h.getBoundingClientRect().top<window.innerHeight){
-    started=true;
-    animCount('c-exp',3,'+');animCount('c-tech',15,'+');animCount('c-sla',99,'+');animCount('c-proj',20,'+');
+  if(document.getElementById('hero').getBoundingClientRect().top<window.innerHeight){
+    started=true;cnt('cnt-yr',3);cnt('cnt-tech',15);cnt('cnt-sla',99);
   }
 }
-window.addEventListener('scroll',maybeCount);maybeCount();
+window.addEventListener('scroll',maybeStart);maybeStart();
 
 /* SCROLL REVEAL */
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 
 /* MOBILE MENU */
-document.getElementById('hamburgerBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
-function closeMM(){document.getElementById('mobileMenu').classList.remove('open');}
+document.getElementById('hbtn').addEventListener('click',()=>document.getElementById('mobMenu').classList.toggle('open'));
+function closeMM(){document.getElementById('mobMenu').classList.remove('open');}
 
-/* NAV SHADOW */
+/* NAV border on scroll */
 window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').style.borderBottomColor=window.scrollY>20?'rgba(255,255,255,.1)':'rgba(255,255,255,.06)';
+  document.getElementById('nav').style.borderBottomColor=
+    window.scrollY>30?'rgba(255,255,255,0.1)':'rgba(255,255,255,0.06)';
 });
 </script>
 </body>
